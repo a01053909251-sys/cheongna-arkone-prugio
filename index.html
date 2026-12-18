@@ -1,0 +1,1287 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#FAF9F6">
+<title>청라 아크원 푸르지오 | 방문상담·관심고객 예약</title>
+<meta name="description" content="청라국제업무단지 M5블록, 청라 아크원 푸르지오. 최고 49층 1,855세대·실(아파트 868세대·오피스텔 987실). 6대 개발 호재와 단지·평면 안내, 방문상담 예약. 032-320-2948 · 010-5390-9251">
+<meta property="og:title" content="청라 아크원 푸르지오 | 방문상담·관심고객 예약">
+<meta property="og:description" content="최고 49층 1,855세대·실 (아파트 868세대 · 오피스텔 987실). 청라국제도시 M5블록, 청라 아크원 푸르지오 방문상담 예약.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="img/hero.jpg">
+<meta name="format-detection" content="telephone=no">
+<!--
+  ============================================================================
+  청라 아크원 푸르지오 · 에디토리얼 랜딩페이지 (배포용 index.html)
+  ----------------------------------------------------------------------------
+  구성
+    00. 상단 고정 헤더 (워드마크 · 방문상담 예약 · 섹션 메뉴 / 모바일 드로어)
+    01. 히어로 — 낮 조감도 + ARK·ONE + 규모·연락처
+    02. ABOUT — 단지 개요 · 핵심 지표 · 상세 표
+    03. FILM — 홍보영상 플레이어 (9:16)
+    04. LIFE & LOCATION — 6대 개발 호재 카드 + 입지 안내도
+    05. COMPLEX & PLAN — 단지·조경 갤러리 + 타입별 평면(탭 · 확대 모달)
+    06. RESERVATION — 방문상담·관심고객 예약 폼 (개인정보 전문 모달)
+    07. FOOTER · 유의사항
+    08. 하단 상시 고정 CTA 바 (전화 상담 / 방문상담 예약)
+  이미지 출처: 청라 아크원 푸르지오 공식 홈페이지(www.arkone-prugio.com)
+  영상: downloads/청라_아크원_푸르지오_쇼츠_web.mp4 (video.mp4)
+  외부 CDN·폰트·스크립트 의존 없음.
+
+  ▶ 실제 접수 연동
+    예약 폼은 아래 스크립트의 ENDPOINT(FormSubmit AJAX · choicetop@naver.com)로
+    fetch() POST 전송됩니다. 첫 접수 시 FormSubmit 가 보내는 인증 메일의 버튼을
+    한 번 누르면 이후 접수 내용이 choicetop@naver.com 메일로 전달됩니다.
+  ============================================================================
+-->
+<style>
+  :root{
+    --ivory:#FAF9F6; --white:#FFFFFF; --paper:#F2F0EB; --paper-2:#ECE9E2;
+    --deep:#144234; --deep-2:#1C5A46; --deep-3:#0E3227;
+    --ink:#15241F; --body:#3D4F48; --muted:#7A8A82;
+    --line:rgba(20,66,52,.13); --line-2:rgba(20,66,52,.26);
+    --mint:#DCEBE3; --mint-2:#C6E2D5; --accent:#2C9C77;
+    --danger:#C34A32;
+    --header-h:64px;
+    --bar-space:calc(76px + env(safe-area-inset-bottom, 0px));
+    --sans:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    --serif:"Noto Serif KR","Nanum Myeongjo","Noto Serif CJK KR",Georgia,"Times New Roman",serif;
+    --radius:4px;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:calc(var(--header-h) + 10px)}
+  body{
+    margin:0;background:var(--ivory);color:var(--ink);font-family:var(--sans);
+    font-size:15px;line-height:1.7;word-break:keep-all;overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;padding-bottom:var(--bar-space);
+  }
+  body.no-scroll{overflow:hidden}
+  img{display:block;max-width:100%;height:auto}
+  a{color:inherit;text-decoration:none}
+  button{font-family:inherit;font-size:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+  h1,h2,h3,h4,p,dl,dd,figure{margin:0}
+  .container{max-width:1180px;margin:0 auto;padding:0 20px}
+  .serif{font-family:var(--serif);font-weight:400}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* ───────────── 00. 헤더 ───────────── */
+  .site-header{position:fixed;top:0;left:0;right:0;z-index:60;height:var(--header-h);
+    background:rgba(250,249,246,.9);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);
+    border-bottom:1px solid var(--line);transition:background .25s,box-shadow .25s}
+  .site-header.is-scrolled{background:rgba(250,249,246,.97);box-shadow:0 12px 30px -22px rgba(13,48,37,.5)}
+  .header-in{max-width:1180px;margin:0 auto;height:100%;padding:0 20px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+  .brand{display:flex;flex-direction:column;line-height:1;min-width:0}
+  .brand b{font-family:var(--serif);font-weight:700;font-size:25px;letter-spacing:.045em;color:var(--deep)}
+  .brand span{font-size:10.5px;font-weight:600;letter-spacing:.05em;color:var(--body);margin-top:5px}
+  .nav{display:none}
+  .nav a{font-size:13px;font-weight:600;color:var(--body);padding:9px 2px;border-bottom:1.5px solid transparent;transition:color .18s,border-color .18s}
+  .nav a:hover{color:var(--deep);border-color:var(--deep)}
+  .header-actions{display:flex;align-items:center;gap:12px;flex:none}
+  .header-reserve{font-size:12.5px;font-weight:800;color:var(--deep);letter-spacing:.01em;padding-bottom:3px;border-bottom:1.5px solid var(--deep);white-space:nowrap}
+  .menu-btn{width:42px;height:42px;border-radius:50%;border:1px solid var(--line-2);display:grid;place-items:center;flex:none;transition:border-color .18s,background .18s}
+  .menu-btn:hover{border-color:var(--deep);background:var(--white)}
+  .menu-btn svg{width:19px;height:19px;display:block}
+  @media (min-width:900px){
+    :root{--header-h:76px}
+    .header-in{padding:0 24px}
+    .brand b{font-size:29px}
+    .brand span{font-size:11px}
+    .nav{display:flex;align-items:center;gap:30px}
+    .menu-btn{display:none}
+  }
+
+  /* 모바일 드로어 */
+  .drawer{position:fixed;inset:0;z-index:80;background:var(--ivory);display:flex;flex-direction:column;
+    padding:18px 20px calc(24px + env(safe-area-inset-bottom, 0px));transform:translateX(102%);
+    transition:transform .36s cubic-bezier(.22,.8,.22,1);visibility:hidden;overflow-y:auto}
+  .drawer.is-open{transform:none;visibility:visible}
+  .drawer-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+  .drawer-head b{font-family:var(--serif);font-size:24px;letter-spacing:.045em;color:var(--deep)}
+  .drawer-close{width:42px;height:42px;border-radius:50%;border:1px solid var(--line-2);display:grid;place-items:center}
+  .drawer-close svg{width:17px;height:17px}
+  .drawer-nav{display:flex;flex-direction:column;border-top:1px solid var(--line-2)}
+  .drawer-nav a{display:flex;align-items:baseline;gap:14px;padding:19px 4px;border-bottom:1px solid var(--line);color:var(--deep);font-size:22px;font-weight:800;letter-spacing:-.02em}
+  .drawer-nav a small{font-family:var(--serif);font-size:12.5px;font-weight:400;color:var(--accent);letter-spacing:.14em}
+  .drawer-foot{margin-top:auto;padding-top:30px}
+  .drawer-foot p{font-size:11px;letter-spacing:.14em;font-weight:700;color:var(--muted);margin-bottom:8px}
+  .drawer-foot a{display:block;font-family:var(--serif);font-size:24px;color:var(--deep);letter-spacing:-.01em;padding:2px 0}
+  .drawer-foot a.drawer-cta{margin-top:18px;display:flex;align-items:center;justify-content:center;height:52px;border-radius:var(--radius);background:var(--deep);color:#F6F8F5;font-family:var(--sans);font-weight:800;font-size:15px;letter-spacing:.01em;padding:0}
+
+  /* ───────────── 버튼 · 공통 ───────────── */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:52px;padding:0 24px;border-radius:var(--radius);
+    background:var(--deep);color:#F6F8F5;font-size:14.5px;font-weight:800;letter-spacing:.01em;transition:background .18s,transform .12s}
+  .btn:hover{background:var(--deep-2)}
+  .btn:active{transform:scale(.985)}
+  .btn--ghost{background:transparent;border:1px solid var(--line-2);color:var(--deep)}
+  .btn--ghost:hover{background:var(--white);border-color:var(--deep)}
+  .btn--light{background:var(--ivory);color:var(--deep)}
+  .btn--light:hover{background:var(--white)}
+  .eyebrow{display:flex;align-items:center;gap:10px;font-size:11px;font-weight:800;letter-spacing:.2em;color:var(--accent);text-transform:uppercase}
+  .eyebrow::before{content:"";width:24px;height:1px;background:currentColor;flex:none}
+  .section{padding:66px 0;background:var(--ivory);position:relative}
+  .section--white{background:var(--white)}
+  .section--deep{background:var(--deep);color:#EAF3EE}
+  .sec-head{margin-bottom:30px}
+  .sec-title{font-size:clamp(28px,6.6vw,46px);font-weight:800;letter-spacing:-.035em;line-height:1.22;color:var(--deep);margin-top:14px}
+  .section--deep .sec-title{color:#F6F8F5}
+  .sec-lead{margin-top:16px;font-size:15px;line-height:1.78;color:var(--body);max-width:660px}
+  .section--deep .sec-lead{color:#C6DCD1}
+  .figure figcaption{font-size:11.5px;line-height:1.55;color:var(--muted);margin-top:9px}
+  .notice{margin-top:20px;padding:15px 17px;background:var(--paper);border-left:3px solid var(--deep);border-radius:0 var(--radius) var(--radius) 0;font-size:12px;line-height:1.72;color:var(--body)}
+  .section--white .notice{background:var(--ivory)}
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .reveal{opacity:1;transform:none;transition:none}
+  }
+  @media (min-width:900px){
+    .section{padding:110px 0}
+    .container{padding:0 24px}
+    .sec-head{margin-bottom:44px}
+    .sec-lead{font-size:16px}
+  }
+
+  /* ───────────── 01. 히어로 ───────────── */
+  .hero{padding-top:var(--header-h);background:var(--ivory)}
+  .hero__media{position:relative;width:100%;height:clamp(240px,38vh,560px);overflow:hidden;background:#dfe7ea}
+  .hero__media img{width:100%;height:100%;object-fit:cover;object-position:50% 62%}
+  .hero__media::after{content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(180deg,rgba(250,249,246,.12) 0%,rgba(250,249,246,0) 42%,rgba(250,249,246,.72) 84%,var(--ivory) 100%)}
+  .hero__mark{position:absolute;z-index:2;left:max(20px,calc((100vw - 1180px)/2 + 24px));top:18px;
+    font-family:var(--serif);font-weight:700;font-size:clamp(54px,16.5vw,170px);line-height:.92;letter-spacing:.005em;
+    color:var(--deep);text-shadow:0 2px 26px rgba(255,255,255,.4)}
+  .hero__body{position:relative;z-index:3;max-width:1180px;margin:-10px auto 0;padding:0 20px 40px}
+  .hero .eyebrow{font-size:10.5px;letter-spacing:.16em}
+  .hero .eyebrow::before{display:none}
+  .hero h1{font-size:clamp(32px,8.3vw,62px);font-weight:800;letter-spacing:-.035em;line-height:1.17;color:var(--deep);margin:12px 0 14px}
+  .hero__facts{font-size:clamp(15.5px,4.2vw,20px);font-weight:800;letter-spacing:-.01em;color:var(--ink)}
+  .hero__facts span{display:block;margin-top:4px;font-size:.82em;font-weight:500;color:var(--body);letter-spacing:0}
+  .hero__addr{margin-top:12px;font-size:13px;color:var(--muted);letter-spacing:.01em}
+  .hero__cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+  .hero__phone{margin-top:20px;padding-top:14px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+  .hero__phone b{width:100%;font-size:10.5px;font-weight:800;letter-spacing:.16em;color:var(--muted);margin:0 0 2px}
+  .hero__phone a{font-family:var(--serif);font-size:clamp(17px,4.8vw,25px);font-weight:400;color:var(--deep);letter-spacing:-.01em;white-space:nowrap}
+  .hero__dot{color:var(--line-2)}
+  @media (min-width:900px){
+    .hero__media{height:min(68vh,640px)}
+    .hero__mark{top:26px;left:max(24px,calc((100vw - 1180px)/2 + 24px))}
+    .hero__body{padding:6px 24px 70px}
+    .hero__cta{margin-top:28px}
+    .hero__phone b{width:auto;margin:0 4px 0 0}
+  }
+
+  /* ───────────── 02. ABOUT ───────────── */
+  .stats{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--deep);border-bottom:1px solid var(--line);margin-bottom:30px}
+  .stat{padding:18px 6px 16px 2px}
+  .stat:nth-child(odd){border-right:1px solid var(--line);padding-right:14px}
+  .stat:nth-child(even){padding-left:16px}
+  .stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .stat b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(28px,7.6vw,44px);line-height:1;color:var(--deep);letter-spacing:-.015em}
+  .stat b small{font-family:var(--sans);font-size:.36em;font-weight:700;margin-left:5px;letter-spacing:0;color:var(--body)}
+  .stat span{display:block;margin-top:9px;font-size:11.5px;font-weight:700;letter-spacing:.04em;color:var(--muted)}
+  @media (min-width:760px){
+    .stats{grid-template-columns:repeat(4,1fr);margin-bottom:40px}
+    .stat{padding:22px 4px 20px;border-bottom:0 !important;border-right:0 !important}
+    .stat + .stat{border-left:1px solid var(--line);padding-left:24px}
+  }
+  .overview-grid{display:grid;gap:28px}
+  .overview-grid .figure img{border-radius:var(--radius);width:100%;aspect-ratio:16/10;object-fit:cover}
+  .spec{border-top:1.5px solid var(--deep)}
+  .spec-row{display:grid;grid-template-columns:82px 1fr;gap:12px;padding:13px 2px;border-bottom:1px solid var(--line);font-size:13.5px}
+  .spec-row dt{font-size:12px;font-weight:700;letter-spacing:.03em;color:var(--muted);padding-top:2px}
+  .spec-row dd{margin:0;color:var(--ink);font-weight:600;line-height:1.6}
+  .spec-row dd small{display:block;margin-top:2px;font-size:12px;font-weight:400;color:var(--muted)}
+  .spec-note{margin-top:12px;font-size:11.5px;line-height:1.65;color:var(--muted)}
+  @media (min-width:920px){
+    .overview-grid{grid-template-columns:1.04fr .96fr;gap:56px;align-items:start}
+    .spec-row{grid-template-columns:96px 1fr;font-size:14px;padding:14px 2px}
+  }
+
+  /* ───────────── 03. FILM ───────────── */
+  .film-grid{display:grid;gap:30px;align-items:center}
+  .film-copy .eyebrow{color:var(--mint-2)}
+  .film-copy .sec-title{color:#F6F8F5}
+  .film-copy .sec-lead{color:#C6DCD1}
+  .film-meta{list-style:none;margin:26px 0 0;padding:0;border-top:1px solid rgba(255,255,255,.18)}
+  .film-meta li{display:flex;gap:14px;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.14);font-size:13.5px;color:#D5E6DD}
+  .film-meta li b{flex:none;width:70px;font-size:11px;letter-spacing:.14em;color:#8FC0AA;font-weight:700;padding-top:2px}
+  .film-meta li a{font-family:var(--serif);font-size:18px;color:#F6F8F5}
+  .phone{position:relative;width:min(100%,332px);margin:0 auto;aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#04100c;
+    box-shadow:0 40px 80px -34px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.08);isolation:isolate}
+  .phone video{width:100%;height:100%;object-fit:contain;background:#04100c;display:block}
+  .play-btn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;
+    display:inline-flex;align-items:center;gap:10px;height:54px;padding:0 24px 0 18px;border-radius:999px;
+    background:rgba(250,249,246,.94);color:var(--deep);font-size:14px;font-weight:800;letter-spacing:.01em;
+    box-shadow:0 18px 40px -16px rgba(0,0,0,.55);transition:opacity .25s,transform .25s}
+  .play-btn svg{width:20px;height:20px}
+  .play-btn::before{content:"";position:absolute;inset:-9px;border-radius:999px;border:1px solid rgba(250,249,246,.35);animation:pulse 2.6s ease-in-out infinite}
+  .play-btn.is-hidden{opacity:0;transform:translate(-50%,-46%);pointer-events:none}
+  @keyframes pulse{0%,100%{transform:scale(1);opacity:.75}50%{transform:scale(1.08);opacity:0}}
+  .film-caption{margin-top:16px;text-align:center;font-size:11.5px;line-height:1.6;color:#9CC0B1}
+  @media (min-width:920px){
+    .film-grid{grid-template-columns:1fr 372px;gap:72px}
+    .phone{width:100%}
+  }
+
+  /* ───────────── 04. LIFE & LOCATION ───────────── */
+  .merits{display:grid;gap:12px}
+  .merit{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:23px 21px 25px;display:flex;flex-direction:column}
+  .merit__top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+  .merit__no{font-family:var(--serif);font-size:16px;color:var(--accent);letter-spacing:.05em}
+  .chip{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;background:var(--mint);color:var(--deep);font-size:10.5px;font-weight:800;letter-spacing:.05em;white-space:nowrap}
+  .chip--line{background:transparent;border:1px solid var(--line-2)}
+  .merit h3{font-size:19px;font-weight:800;letter-spacing:-.025em;color:var(--deep);margin-bottom:8px;line-height:1.35}
+  .merit p{font-size:13.5px;line-height:1.72;color:var(--body);margin:0}
+  .merit__icon{margin-top:16px;width:34px;height:34px;color:var(--deep);opacity:.75}
+  .merit__icon svg{width:100%;height:100%;display:block}
+  .loc-figure{margin-top:30px}
+  .loc-figure img{width:100%;border-radius:var(--radius);border:1px solid var(--line);background:var(--white)}
+  .loc-figure figcaption{font-size:11.5px;color:var(--muted);margin-top:9px;line-height:1.55}
+  @media (min-width:700px){.merits{grid-template-columns:1fr 1fr}}
+  @media (min-width:1020px){.merits{grid-template-columns:repeat(3,1fr)} .merit{padding:26px 24px 28px}}
+
+  /* ───────────── 05. COMPLEX & PLAN ───────────── */
+  .loc-line{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:24px;font-size:13.5px;color:var(--body)}
+  .loc-line .pin{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;background:var(--deep);color:#F2F7F4;font-size:10.5px;font-weight:800;letter-spacing:.08em;flex:none}
+  .loc-line b{color:var(--ink);font-weight:700}
+  .gallery{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+  .gallery .figure{min-width:0}
+  .gallery .figure img{width:100%;height:100%;object-fit:cover;border-radius:var(--radius);border:1px solid var(--line);background:var(--paper)}
+  .gallery .figure--wide{grid-column:1/-1}
+  .gallery .figure--wide img{aspect-ratio:16/9}
+  .gallery .figure--sq img{aspect-ratio:4/3}
+  @media (min-width:860px){
+    .gallery{grid-template-columns:repeat(4,1fr);gap:14px}
+    .gallery .figure--wide{grid-column:span 2;grid-row:span 2}
+    .gallery .figure--wide img{aspect-ratio:auto;height:100%;min-height:320px}
+    .gallery .figure--sq img{aspect-ratio:4/3}
+  }
+  .planbox{margin-top:36px;border-top:1.5px solid var(--deep);padding-top:22px}
+  .planbox__head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px;margin-bottom:14px}
+  .planbox__head h3{font-size:20px;font-weight:800;letter-spacing:-.025em;color:var(--deep)}
+  .planbox__head p{font-size:12px;color:var(--muted)}
+  .tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 8px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{flex:none;height:42px;padding:0 17px;border-radius:999px;border:1px solid var(--line-2);font-size:13px;font-weight:700;color:var(--body);background:transparent;white-space:nowrap;transition:background .18s,color .18s,border-color .18s}
+  .tab[aria-selected="true"]{background:var(--deep);border-color:var(--deep);color:#F6F8F5}
+  .panel{display:none;margin-top:20px}
+  .panel.is-active{display:block;animation:fadeUp .32s ease both}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .panel-grid{display:grid;gap:22px}
+  .panel-copy h4{font-size:24px;font-weight:800;letter-spacing:-.03em;color:var(--deep);line-height:1.25;margin-top:0}
+  .panel-copy .kicker{display:inline-flex;margin-bottom:12px}
+  .panel-copy .desc{margin:12px 0 0;font-size:14px;line-height:1.75;color:var(--body)}
+  .panel-meta{list-style:none;margin:18px 0 0;padding:0;border-top:1px solid var(--line)}
+  .panel-meta li{display:flex;justify-content:space-between;gap:16px;padding:11px 2px;border-bottom:1px solid var(--line);font-size:13px}
+  .panel-meta li span{color:var(--muted);font-weight:600;font-size:12px}
+  .panel-meta li b{color:var(--ink);font-weight:700}
+  .plan-thumb{position:relative;display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:var(--white);overflow:hidden;text-align:left;cursor:zoom-in;transition:border-color .18s,box-shadow .25s}
+  .plan-thumb:hover{border-color:var(--line-2);box-shadow:0 22px 50px -30px rgba(13,48,37,.45)}
+  .plan-thumb img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top center}
+  .plan-thumb .zoom{position:absolute;right:12px;bottom:12px;display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 13px;border-radius:999px;background:rgba(20,66,52,.92);color:#F4F8F6;font-size:12px;font-weight:700}
+  .plan-thumb .zoom svg{width:13px;height:13px}
+  .plan-hint{margin-top:10px;font-size:11.5px;color:var(--muted);line-height:1.6}
+  .panel-copy .plan-open{margin-top:18px;display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 20px;border-radius:var(--radius);border:1px solid var(--line-2);font-size:13.5px;font-weight:800;color:var(--deep);transition:background .18s,border-color .18s}
+  .panel-copy .plan-open:hover{background:var(--white);border-color:var(--deep)}
+  @media (min-width:860px){
+    .planbox{margin-top:48px;padding-top:26px}
+    .panel-grid{grid-template-columns:1fr 1.08fr;gap:52px;align-items:center}
+    .planbox__head h3{font-size:23px}
+  }
+
+  /* ───────────── 06. RESERVATION ───────────── */
+  .section--reserve{background:var(--deep);color:#EAF3EE;padding-bottom:74px}
+  .section--reserve .eyebrow{color:var(--mint-2)}
+  .reserve-grid{display:grid;gap:28px}
+  .reserve-info .phones{display:flex;flex-direction:column;gap:10px;margin:24px 0 22px;padding:20px 0;border-top:1px solid rgba(255,255,255,.18);border-bottom:1px solid rgba(255,255,255,.18)}
+  .reserve-info .phones a{display:flex;align-items:baseline;gap:12px;color:#F6F8F5}
+  .reserve-info .phones em{font-style:normal;flex:none;width:64px;font-size:10.5px;font-weight:800;letter-spacing:.14em;color:#8FC0AA}
+  .reserve-info .phones b{font-family:var(--serif);font-weight:400;font-size:clamp(25px,6.8vw,36px);letter-spacing:-.01em;line-height:1.15}
+  .reserve-info .facts{list-style:none;margin:0;padding:0}
+  .reserve-info .facts li{display:flex;gap:14px;padding:10px 0;font-size:13px;color:#C6DCD1;border-bottom:1px solid rgba(255,255,255,.1)}
+  .reserve-info .facts li b{flex:none;width:64px;font-size:10.5px;font-weight:800;letter-spacing:.12em;color:#8FC0AA;padding-top:3px}
+  .reserve-info .proto-line{margin-top:18px;font-size:11.5px;line-height:1.65;color:#9CC0B1}
+  .form-card{background:var(--white);color:var(--ink);border-radius:6px;padding:24px 20px 22px;box-shadow:0 34px 70px -40px rgba(0,0,0,.55)}
+  .form-card h3{font-size:20px;font-weight:800;letter-spacing:-.025em;color:var(--deep)}
+  .form-card .sub{margin:5px 0 20px;font-size:12.5px;color:var(--muted);line-height:1.6}
+  .field{margin-bottom:15px;min-width:0}
+  .field > label,.field .lbl{display:flex;align-items:center;gap:6px;margin-bottom:7px;font-size:12.5px;font-weight:700;color:var(--ink)}
+  .tag-req,.tag-opt{display:inline-flex;align-items:center;height:18px;padding:0 6px;border-radius:4px;font-size:9.5px;font-weight:800;letter-spacing:.02em}
+  .tag-req{background:var(--mint);color:var(--deep)}
+  .tag-opt{background:var(--paper);color:var(--muted)}
+  .input{width:100%;height:48px;padding:0 13px;border:1px solid var(--line-2);border-radius:var(--radius);background:#FEFEFD;font-family:inherit;font-size:15px;color:var(--ink);transition:border-color .16s,box-shadow .16s}
+  .input::placeholder{color:#A9B5AF}
+  .input:focus{outline:0;border-color:var(--deep);box-shadow:0 0 0 3px rgba(20,66,52,.12)}
+  input[type="date"].input{color-scheme:light}
+  .picks{display:grid;gap:8px;grid-template-columns:1fr}
+  .pick{display:flex;flex-direction:column;gap:1px;text-align:left;padding:11px 12px;border:1px solid var(--line-2);border-radius:var(--radius);background:#FEFEFD;transition:border-color .16s,background .16s,box-shadow .16s;min-width:0}
+  .pick b{font-size:12.5px;font-weight:800;color:var(--ink);letter-spacing:-.01em}
+  .pick span{font-size:10.5px;color:var(--muted)}
+  .pick[aria-pressed="true"]{border-color:var(--deep);background:var(--mint);box-shadow:inset 0 0 0 1px var(--deep)}
+  .pick[aria-pressed="true"] b{color:var(--deep)}
+  .err{display:none;margin:6px 1px 0;font-size:11.5px;color:var(--danger);line-height:1.5}
+  .field.is-invalid .err{display:block}
+  .field.is-invalid .input{border-color:var(--danger)}
+  .field.is-invalid .picks{outline:1px solid var(--danger);outline-offset:2px;border-radius:var(--radius)}
+  .consent{display:flex;gap:10px;align-items:flex-start;padding:13px;border:1px solid var(--line-2);border-radius:var(--radius);background:#FEFEFD}
+  .consent.is-invalid{border-color:var(--danger)}
+  .consent .check{flex:none;width:19px;height:19px;margin:2px 0 0;accent-color:var(--deep)}
+  .consent-txt{font-size:12.5px;line-height:1.55;color:var(--body);min-width:0}
+  .consent-txt label{cursor:pointer}
+  .consent-txt b{color:var(--deep)}
+  .link-btn{display:inline-flex;align-items:center;gap:4px;margin-top:5px;font-size:11.5px;font-weight:800;color:var(--deep);text-decoration:underline;text-underline-offset:2px}
+  .submit-btn{width:100%;height:54px;margin-top:4px;border-radius:var(--radius);background:var(--deep);color:#F6F8F5;font-size:15.5px;font-weight:800;letter-spacing:.01em;transition:background .18s;display:flex;align-items:center;justify-content:center;gap:8px}
+  .submit-btn:hover{background:var(--deep-2)}
+  .submit-btn[disabled]{opacity:.6;cursor:wait}
+  .form-note{margin:12px 0 0;font-size:11.5px;line-height:1.65;color:var(--muted)}
+  .form-proto{margin:8px 0 0;padding:10px 12px;background:var(--paper);border-radius:var(--radius);font-size:11px;line-height:1.6;color:var(--body)}
+  .form-error{display:none;margin:10px 0 0;padding:12px 13px;border:1px solid rgba(195,74,50,.35);border-left:3px solid var(--danger);border-radius:0 var(--radius) var(--radius) 0;background:#FBF1EE;font-size:12px;line-height:1.65;color:#7A2E1F}
+  .form-error.is-show{display:block}
+  .form-error b{display:block;margin-bottom:2px;font-size:12.5px;color:var(--danger)}
+  .form-error a{font-weight:800;color:var(--deep);text-decoration:underline;text-underline-offset:2px}
+  @media (min-width:520px){.picks{grid-template-columns:repeat(3,1fr)}}
+  @media (min-width:940px){
+    .reserve-grid{grid-template-columns:.88fr 1.12fr;gap:64px;align-items:start}
+    .form-card{padding:32px 30px 28px}
+  }
+
+  /* ───────────── 07. FOOTER ───────────── */
+  .footer{background:var(--deep-3);color:#B6D0C4;padding:46px 0 40px;font-size:12px;line-height:1.8}
+  .footer .fbrand{font-family:var(--serif);font-size:24px;letter-spacing:.05em;color:#F2F7F4;line-height:1}
+  .footer .fbrand small{display:block;margin-top:8px;font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:.06em;color:#9CC0B1}
+  .footer .fmeta{margin:22px 0 0;padding:18px 0 0;border-top:1px solid rgba(255,255,255,.14);display:grid;gap:4px;font-size:12px}
+  .footer .fmeta b{color:#E4F0EA;font-weight:700}
+  .footer .flegal{margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,.14);display:grid;gap:7px;font-size:11.5px;color:#94B2A5}
+  .footer .fcopy{margin-top:18px;font-size:10.5px;letter-spacing:.04em;color:#6F9183}
+
+  /* ───────────── 08. 하단 고정 CTA 바 ───────────── */
+  .ctabar{position:fixed;left:0;right:0;bottom:0;z-index:55;padding:10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+    background:rgba(250,249,246,.93);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+    border-top:1px solid var(--line);box-shadow:0 -16px 36px -26px rgba(13,48,37,.5)}
+  .ctabar__in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:1fr 1.55fr;gap:8px}
+  .cta-call,.cta-reserve{height:50px;border-radius:var(--radius);display:flex;align-items:center;justify-content:center;gap:7px;font-size:14px;font-weight:800;letter-spacing:.01em;white-space:nowrap}
+  .cta-call{background:var(--white);border:1px solid var(--line-2);color:var(--deep)}
+  .cta-reserve{background:var(--deep);color:#F6F8F5}
+  .cta-call svg,.cta-reserve svg{width:17px;height:17px;flex:none}
+  @media (min-width:680px){
+    .ctabar{left:50%;right:auto;bottom:18px;transform:translateX(-50%);width:min(540px,calc(100vw - 32px));padding:7px;border:1px solid var(--line);border-radius:999px}
+    .ctabar__in{max-width:none;gap:6px}
+    .cta-call,.cta-reserve{height:48px;border-radius:999px}
+    body{padding-bottom:96px}
+  }
+
+  /* ───────────── 모달 ───────────── */
+  .modal{position:fixed;inset:0;z-index:90;display:flex;align-items:flex-end;justify-content:center;
+    background:rgba(8,22,17,.56);opacity:0;visibility:hidden;transition:opacity .22s,visibility .22s}
+  .modal.is-open{opacity:1;visibility:visible}
+  .modal__sheet{width:100%;max-width:580px;max-height:88svh;max-height:88dvh;background:var(--white);border-radius:16px 16px 0 0;display:flex;flex-direction:column;overflow:hidden;transform:translateY(20px);transition:transform .26s cubic-bezier(.2,.8,.2,1)}
+  .modal.is-open .modal__sheet{transform:none}
+  .modal__head{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:17px 20px;border-bottom:1px solid var(--line)}
+  .modal__head h3{margin:0;font-size:17px;font-weight:800;letter-spacing:-.02em;color:var(--deep)}
+  .modal__close{width:36px;height:36px;border-radius:50%;border:1px solid var(--line-2);display:grid;place-items:center;flex:none}
+  .modal__close svg{width:15px;height:15px}
+  .modal__body{padding:20px;overflow-y:auto;font-size:13px;line-height:1.78;color:var(--body);-webkit-overflow-scrolling:touch}
+  .modal__body img{width:100%;height:auto;border:1px solid var(--line);border-radius:2px;background:var(--white)}
+  .modal__foot{flex:none;padding:12px 20px calc(14px + env(safe-area-inset-bottom, 0px));border-top:1px solid var(--line);background:var(--white)}
+  .modal__foot .btn{width:100%}
+  @media (min-width:640px){
+    .modal{align-items:center;padding:24px}
+    .modal__sheet{border-radius:12px}
+    .modal__foot{padding-bottom:14px}
+  }
+  .pmodal h4{margin:18px 0 6px;font-size:13px;font-weight:800;color:var(--deep);letter-spacing:.01em}
+  .pmodal h4:first-child{margin-top:0}
+  .pmodal dl{display:grid;grid-template-columns:74px 1fr;gap:6px 12px;padding:12px 13px;background:var(--ivory);border:1px solid var(--line);border-radius:var(--radius);margin-bottom:14px}
+  .pmodal dt{font-weight:800;color:var(--deep);font-size:12px}
+  .pmodal dd{margin:0;font-size:12.5px}
+  .pmodal ul{margin:6px 0 0;padding-left:16px}
+  .pmodal li{margin-bottom:4px}
+  .proto-box{margin-top:16px;padding:13px 14px;border:1px solid var(--line-2);border-left:3px solid var(--accent);background:var(--mint);border-radius:0 var(--radius) var(--radius) 0;font-size:12px;line-height:1.7;color:var(--deep)}
+  .proto-box b{display:block;margin-bottom:2px;font-size:12.5px}
+  .done-wrap{text-align:center;padding:6px 2px 4px}
+  .done-icon{width:58px;height:58px;margin:0 auto 14px;border-radius:50%;background:var(--deep);display:grid;place-items:center}
+  .done-icon svg{width:26px;height:26px}
+  .done-wrap h3{font-size:21px;font-weight:800;letter-spacing:-.025em;color:var(--deep);line-height:1.3}
+  .done-wrap > p{margin:8px 0 18px;font-size:13px;color:var(--body)}
+  .summary{text-align:left;border-top:1.5px solid var(--deep);margin-bottom:18px}
+  .summary div{display:flex;justify-content:space-between;gap:14px;padding:10px 2px;border-bottom:1px solid var(--line);font-size:13px}
+  .summary span{color:var(--muted);font-weight:600;font-size:12px}
+  .summary b{color:var(--ink);font-weight:700;text-align:right}
+  .done-phone{display:flex;align-items:center;justify-content:center;height:50px;border-radius:var(--radius);background:var(--deep);color:#F6F8F5;font-weight:800;font-size:14.5px;margin-bottom:8px}
+  .done-proto{margin:12px 0 0;font-size:11.5px;color:var(--muted);line-height:1.6}
+  .call-list{display:grid;gap:9px;margin:14px 0 4px}
+  .call-list a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 16px;border:1px solid var(--line-2);border-radius:var(--radius);background:var(--white)}
+  .call-list a span{font-size:11.5px;font-weight:700;letter-spacing:.06em;color:var(--muted)}
+  .call-list a b{font-family:var(--serif);font-weight:400;font-size:21px;color:var(--deep);letter-spacing:-.01em}
+  .call-intro{margin:0 0 4px;font-size:13px;color:var(--body)}
+</style>
+</head>
+<body>
+
+<!-- ══════════ 00. 상단 고정 헤더 ══════════ -->
+<header class="site-header" id="siteHeader">
+  <div class="header-in">
+    <a class="brand" href="#top" aria-label="청라 아크원 푸르지오 처음으로">
+      <b>ARK-ONE</b>
+      <span>청라 아크원 푸르지오</span>
+    </a>
+    <nav class="nav" aria-label="섹션 이동">
+      <a href="#about">프로젝트</a>
+      <a href="#film">홍보영상</a>
+      <a href="#life">입지·호재</a>
+      <a href="#complex">단지·평면</a>
+      <a href="#reserve">방문예약</a>
+    </nav>
+    <div class="header-actions">
+      <a class="header-reserve" href="#reserve">방문상담 예약</a>
+      <button type="button" class="menu-btn" id="menuBtn" aria-label="메뉴 열기" aria-expanded="false" aria-controls="drawer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- 모바일 드로어 -->
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="메뉴">
+  <div class="drawer-head">
+    <b>ARK-ONE</b>
+    <button type="button" class="drawer-close" id="drawerClose" aria-label="메뉴 닫기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg>
+    </button>
+  </div>
+  <nav class="drawer-nav" aria-label="섹션 이동">
+    <a href="#about"><small>01</small>프로젝트 소개</a>
+    <a href="#film"><small>02</small>홍보영상</a>
+    <a href="#life"><small>03</small>입지·6대 호재</a>
+    <a href="#complex"><small>04</small>단지·평면 안내</a>
+    <a href="#reserve"><small>05</small>방문상담 예약</a>
+  </nav>
+  <div class="drawer-foot">
+    <p>분양·방문상담</p>
+    <a href="tel:032-320-2948">032-320-2948</a>
+    <a href="tel:010-5390-9251">010-5390-9251</a>
+    <a class="drawer-cta" href="#reserve">방문상담 예약하기</a>
+  </div>
+</div>
+
+<main id="top">
+
+  <!-- ══════════ 01. 히어로 ══════════ -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="hero__media">
+      <picture>
+        <source media="(max-width: 640px)" srcset="img/hero_m.jpg">
+        <img src="img/hero.jpg" alt="청라 아크원 푸르지오 단지 조감도 (주간)" width="1920" height="1034" fetchpriority="high">
+      </picture>
+      <div class="hero__mark" aria-hidden="true">ARK·ONE</div>
+    </div>
+    <div class="hero__body">
+      <p class="eyebrow">Cheongna International City · M5 Block</p>
+      <h1 id="heroTitle">청라의 중심에 서는<br>새로운 스카이라인</h1>
+      <p class="hero__facts">최고 49층 · 1,855세대·실 <span>(아파트 868세대 · 오피스텔 987실)</span></p>
+      <p class="hero__addr">인천 서해구 청라동 86-1 · 청라국제업무단지 M5블록</p>
+      <div class="hero__cta">
+        <a class="btn" href="#reserve">방문상담 예약</a>
+        <a class="btn btn--ghost" href="#film">홍보영상 보기</a>
+      </div>
+      <div class="hero__phone">
+        <b>분양·방문상담</b>
+        <a href="tel:032-320-2948">032-320-2948</a>
+        <span class="hero__dot" aria-hidden="true">·</span>
+        <a href="tel:010-5390-9251">010-5390-9251</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 02. ABOUT ══════════ -->
+  <section class="section" id="about" aria-labelledby="aboutTitle">
+    <div class="container">
+      <div class="sec-head reveal">
+        <p class="eyebrow">01 — About the project</p>
+        <h2 class="sec-title" id="aboutTitle">M5블록 위에 세워지는<br>하나의 브랜드타운</h2>
+        <p class="sec-lead">아파트 868세대와 주거형 오피스텔 987실이 함께하는 총 1,855세대·실 규모의 단지입니다. 지하 5층에서 지상 최고 49층까지, 여섯 개 동이 청라국제업무단지를 마주합니다.</p>
+      </div>
+
+      <div class="stats reveal">
+        <div class="stat"><b>1,855<small>세대·실</small></b><span>아파트 + 오피스텔 총계</span></div>
+        <div class="stat"><b>49<small>층</small></b><span>지하 5층 ~ 지상 최고 층수</span></div>
+        <div class="stat"><b>6<small>개 동</small></b><span>아파트 · 오피스텔 통합 단지</span></div>
+        <div class="stat"><b>2031<small>.08</small></b><span>입주 예정</span></div>
+      </div>
+
+      <div class="overview-grid">
+        <figure class="figure reveal">
+          <img src="img/exterior_dusk.jpg" alt="노을빛의 청라 아크원 푸르지오 단지 조감도" loading="lazy" width="1500" height="808">
+          <figcaption>단지 조감도 · 이미지는 이해를 돕기 위한 CG로 실제와 다를 수 있습니다.</figcaption>
+        </figure>
+
+        <div class="reveal">
+          <dl class="spec">
+            <div class="spec-row"><dt>사업지</dt><dd>인천광역시 서해구 청라동 86-1<small>청라국제업무단지 M5블록</small></dd></div>
+            <div class="spec-row"><dt>규모</dt><dd>아파트 868세대 · 주거형 오피스텔 987실<small>총 1,855세대·실 · 6개 동</small></dd></div>
+            <div class="spec-row"><dt>층수</dt><dd>지하 5층 ~ 지상 최고 49층<small>아파트 지상 44층 · 오피스텔 지상 49층</small></dd></div>
+            <div class="spec-row"><dt>전용면적</dt><dd>아파트 84 · 103㎡<small>오피스텔 105 · 121 · 136㎡</small></dd></div>
+            <div class="spec-row"><dt>입주 예정</dt><dd>2031년 8월 예정<small>정확한 입주일은 추후 안내됩니다</small></dd></div>
+            <div class="spec-row"><dt>시행·시공</dt><dd>시행 ㈜청라스마트시티<small>시공 ㈜대우건설</small></dd></div>
+            <div class="spec-row"><dt>견본주택</dt><dd>인천광역시 서해구 청라동 87-1</dd></div>
+            <div class="spec-row"><dt>분양 제도</dt><dd>분양가상한제 적용</dd></div>
+          </dl>
+          <p class="spec-note">※ 표기된 규모·면적·일정은 입주자모집공고문을 기준으로 하였으며, 사업 추진 상황에 따라 달라질 수 있습니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 03. FILM ══════════ -->
+  <section class="section section--deep" id="film" aria-labelledby="filmTitle">
+    <div class="container">
+      <div class="film-grid">
+        <div class="film-copy reveal">
+          <p class="eyebrow">02 — Promotion film</p>
+          <h2 class="sec-title" id="filmTitle">영상으로 먼저 만나는<br>청라 아크원 푸르지오</h2>
+          <p class="sec-lead">아파트와 오피스텔, 그리고 여섯 가지 개발 호재까지. 30초 남짓의 홍보영상에 담았습니다.</p>
+          <ul class="film-meta">
+            <li><b>단지 규모</b><span>아파트 868세대 · 오피스텔 987실 · 최고 49층 6개 동</span></li>
+            <li><b>담긴 내용</b><span>아파트·오피스텔 소개, 6대 개발 호재, 주거 환경</span></li>
+            <li><b>전화 상담</b><span><a href="tel:032-320-2948">032-320-2948</a> · <a href="tel:010-5390-9251">010-5390-9251</a></span></li>
+          </ul>
+        </div>
+        <div class="reveal">
+          <div class="phone">
+            <video id="promoVideo" controls playsinline preload="metadata" poster="poster.jpg" aria-label="청라 아크원 푸르지오 홍보영상">
+              <source src="video.mp4" type="video/mp4">
+              브라우저가 영상 재생을 지원하지 않습니다. <a href="video.mp4">홍보영상 내려받기</a>
+            </video>
+            <button type="button" class="play-btn" id="playBtn" aria-label="홍보영상 재생">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg>
+              홍보영상 재생
+            </button>
+          </div>
+          <p class="film-caption">홍보영상 · 소리는 플레이어의 스피커 아이콘으로 조절하실 수 있습니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 04. LIFE & LOCATION ══════════ -->
+  <section class="section" id="life" aria-labelledby="lifeTitle">
+    <div class="container">
+      <div class="sec-head reveal">
+        <p class="eyebrow">03 — Life &amp; Location</p>
+        <h2 class="sec-title" id="lifeTitle">청라의 내일을 만드는<br>여섯 가지 변화</h2>
+        <p class="sec-lead">지금 누리고 있는 생활 인프라부터 추진 중인 교통·의료·문화 사업까지. 청라 아크원 푸르지오를 둘러싼 여섯 가지 호재를 한곳에 정리했습니다.</p>
+      </div>
+
+      <div class="merits reveal">
+        <article class="merit">
+          <div class="merit__top"><span class="merit__no">01</span><span class="chip">공청회안 반영</span></div>
+          <h3>GTX-D·E</h3>
+          <p>제5차 국가철도망 구축계획 공청회안에 신규사업으로 반영되었습니다. 인천과 서울을 잇는 광역급행철도 노선이 청라권을 지날 계획입니다.</p>
+          <div class="merit__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16V7.5A2.5 2.5 0 0 1 7.5 5h9A2.5 2.5 0 0 1 19 7.5V16"/><path d="M3 16h18v2H3zM7 9h10M8 18l-1.5 2M16 18l1.5 2"/><circle cx="8" cy="13" r="1"/><circle cx="16" cy="13" r="1"/></svg></div>
+        </article>
+        <article class="merit">
+          <div class="merit__top"><span class="merit__no">02</span><span class="chip">공사 중</span></div>
+          <h3>서울 7호선 청라 연장</h3>
+          <p>석남역에서 청라국제도시로 이어지는 7호선 연장 구간이 공사 중입니다. 청라국제업무단지역이 단지 가까이 자리하게 됩니다.</p>
+          <div class="merit__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3.5" width="12" height="14" rx="3"/><path d="M6 13h12M9.5 8h5M8 20l1.5-2.5M16 20l-1.5-2.5"/><circle cx="9.5" cy="15.3" r=".8"/><circle cx="14.5" cy="15.3" r=".8"/></svg></div>
+        </article>
+        <article class="merit">
+          <div class="merit__top"><span class="merit__no">03</span><span class="chip">조성 중</span></div>
+          <h3>스타필드 청라</h3>
+          <p>쇼핑과 문화·스포츠를 아우르는 복합시설이 청라에 조성 중입니다. 가족과 함께 머무는 주말의 선택지가 넓어집니다.</p>
+          <div class="merit__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8.5h14l-1 11H6l-1-11z"/><path d="M9 8.5V7a3 3 0 0 1 6 0v1.5"/></svg></div>
+        </article>
+        <article class="merit">
+          <div class="merit__top"><span class="merit__no">04</span><span class="chip">건립 추진</span></div>
+          <h3>서울아산청라병원</h3>
+          <p>청라 의료복합타운에 대형 종합병원 건립이 추진되고 있습니다. 가까운 곳에서 믿을 수 있는 의료 환경을 기대할 수 있습니다.</p>
+          <div class="merit__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V9.5L12 4l8 5.5V20"/><path d="M9.5 20v-6h5v6M12 8.5v4M10 10.5h4"/></svg></div>
+        </article>
+        <article class="merit">
+          <div class="merit__top"><span class="merit__no">05</span><span class="chip">운영 중</span></div>
+          <h3>코스트코 청라점</h3>
+          <p>청라에서 가까이 이용하는 창고형 대형 매장이 이미 운영 중입니다. 장 보는 일이 한결 가벼워집니다.</p>
+          <div class="merit__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h2.5l2 11h10l2-8H6"/><circle cx="9.5" cy="19" r="1.4"/><circle cx="16.5" cy="19" r="1.4"/></svg></div>
+        </article>
+        <article class="merit">
+          <div class="merit__top"><span class="merit__no">06</span><span class="chip">조성·개통</span></div>
+          <h3>인천로봇랜드 · 청라하늘대교</h3>
+          <p>로봇 산업과 체험·여가가 어우러진 인천로봇랜드, 그리고 청라와 영종을 잇는 청라하늘대교가 함께 자리합니다.</p>
+          <div class="merit__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17h18M5 17V9M19 17V9M3 10c4.5 0 6.5-4 9-4s4.5 4 9 4M8 11v6M12 10v7M16 11v6"/></svg></div>
+        </article>
+      </div>
+
+      <figure class="figure loc-figure reveal">
+        <img src="img/map.jpg" alt="청라 아크원 푸르지오 입지 안내도" loading="lazy" width="1200" height="1311">
+        <figcaption>입지 안내도 · 계획 이미지로 실제와 다를 수 있으며, 노선·시설·일정은 향후 절차에 따라 달라질 수 있습니다.</figcaption>
+      </figure>
+
+      <p class="notice reveal">※ 위 교통·개발 사업과 시설은 관계기관의 추진 상황에 따라 노선·규모·일정이 변경되거나 취소될 수 있으며, 확정된 내용을 보장하지 않습니다. 본 페이지의 안내 시점은 2026년 12월입니다.</p>
+    </div>
+  </section>
+
+  <!-- ══════════ 05. COMPLEX & PLAN ══════════ -->
+  <section class="section section--white" id="complex" aria-labelledby="complexTitle">
+    <div class="container">
+      <div class="sec-head reveal">
+        <p class="eyebrow">04 — Complex &amp; Plan</p>
+        <h2 class="sec-title" id="complexTitle">도시 속의 정원,<br>그리고 타입별 평면</h2>
+        <p class="sec-lead">단지 안의 조경과 세대·호실 타입별 평면을 차례로 살펴보세요. 평면 이미지를 누르면 원본 크기로 확대해 볼 수 있습니다.</p>
+      </div>
+
+      <p class="loc-line reveal"><span class="pin">사업지</span> <b>인천 서해구 청라동 86-1</b> <span style="white-space:nowrap">· 청라국제업무단지 M5블록</span></p>
+
+      <div class="gallery reveal">
+        <figure class="figure figure--wide">
+          <img src="img/exterior_day.jpg" alt="청라 아크원 푸르지오 단지 조감도 (주간)" loading="lazy" width="1200" height="646">
+          <figcaption>단지 조감도 · CG 이미지로 실제와 다를 수 있습니다.</figcaption>
+        </figure>
+        <figure class="figure figure--sq">
+          <img src="img/masterplan.jpg" alt="단지 조경 계획 이미지" loading="lazy" width="1000" height="424">
+          <figcaption>단지 조경 계획 이미지</figcaption>
+        </figure>
+        <figure class="figure figure--sq">
+          <img src="img/masterplan3.jpg" alt="봄꽃이 어우러진 단지 조경 계획 이미지" loading="lazy" width="1000" height="429">
+          <figcaption>조경 계획 이미지 · 실제와 다를 수 있습니다.</figcaption>
+        </figure>
+        <figure class="figure figure--sq">
+          <img src="img/interior.jpg" alt="아파트 84㎡ 세대 인테리어 이미지" loading="lazy" width="1000" height="667">
+          <figcaption>아파트 84㎡ 세대 인테리어 이미지</figcaption>
+        </figure>
+        <figure class="figure figure--sq">
+          <img src="img/officetel.jpg" alt="청라 아크원 푸르지오 오피스텔 이미지" loading="lazy" width="1000" height="571">
+          <figcaption>오피스텔 이미지 · CG로 실제와 다를 수 있습니다.</figcaption>
+        </figure>
+      </div>
+
+      <!-- 타입별 평면 -->
+      <div class="planbox reveal" id="plans">
+        <div class="planbox__head">
+          <h3>타입별 평면 안내</h3>
+          <p>아파트 84·103㎡ · 오피스텔 105·121·136㎡</p>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="타입 선택">
+          <button type="button" class="tab" role="tab" id="tab-84" aria-controls="panel-84" aria-selected="true">아파트 84㎡</button>
+          <button type="button" class="tab" role="tab" id="tab-103" aria-controls="panel-103" aria-selected="false" tabindex="-1">아파트 103㎡</button>
+          <button type="button" class="tab" role="tab" id="tab-105" aria-controls="panel-105" aria-selected="false" tabindex="-1">오피스텔 105㎡</button>
+          <button type="button" class="tab" role="tab" id="tab-121" aria-controls="panel-121" aria-selected="false" tabindex="-1">오피스텔 121㎡</button>
+          <button type="button" class="tab" role="tab" id="tab-136" aria-controls="panel-136" aria-selected="false" tabindex="-1">오피스텔 136㎡</button>
+        </div>
+
+        <!-- 84㎡ -->
+        <div class="panel is-active" role="tabpanel" id="panel-84" aria-labelledby="tab-84">
+          <div class="panel-grid">
+            <div class="panel-copy">
+              <span class="chip kicker">아파트</span>
+              <h4>아파트 84㎡</h4>
+              <p class="desc">실용적인 공간 구성과 알찬 수납을 담은 아파트 대표 타입입니다. 84A·84B 두 가지 평면으로 구성되어 있으며, 확장형·비확장형 계획을 평면도에서 확인하실 수 있습니다.</p>
+              <ul class="panel-meta">
+                <li><span>전용면적</span><b>84㎡</b></li>
+                <li><span>층수</span><b>아파트 지상 44층</b></li>
+                <li><span>타입</span><b>84A · 84B</b></li>
+              </ul>
+              <button type="button" class="plan-open" data-full="img/plan_84A.jpg" data-title="아파트 84㎡ · 84A 평면도">평면도 전체 보기 →</button>
+            </div>
+            <div>
+              <button type="button" class="plan-thumb plan-open" data-full="img/plan_84A.jpg" data-title="아파트 84㎡ · 84A 평면도" aria-label="아파트 84㎡ 84A 평면도 크게 보기">
+                <img src="img/plan_84A_top.jpg" alt="아파트 84A 평면도" loading="lazy" width="1000" height="565">
+                <span class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8.5v5M8.5 11h5"/></svg>평면도 확대</span>
+              </button>
+              <p class="plan-hint">대표 타입(84A) 기준 평면도 · 실제 시공과 다를 수 있습니다.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 103㎡ -->
+        <div class="panel" role="tabpanel" id="panel-103" aria-labelledby="tab-103" hidden>
+          <div class="panel-grid">
+            <div class="panel-copy">
+              <span class="chip kicker">아파트</span>
+              <h4>아파트 103㎡</h4>
+              <p class="desc">여유로운 거실과 가족 공간을 담은 103A·103B 평면입니다. 넓어진 수납과 동선 계획을 평면도에서 자세히 살펴보실 수 있습니다.</p>
+              <ul class="panel-meta">
+                <li><span>전용면적</span><b>103㎡</b></li>
+                <li><span>층수</span><b>아파트 지상 44층</b></li>
+                <li><span>타입</span><b>103A · 103B</b></li>
+              </ul>
+              <button type="button" class="plan-open" data-full="img/plan_103A.jpg" data-title="아파트 103㎡ · 103A 평면도">평면도 전체 보기 →</button>
+            </div>
+            <div>
+              <button type="button" class="plan-thumb plan-open" data-full="img/plan_103A.jpg" data-title="아파트 103㎡ · 103A 평면도" aria-label="아파트 103㎡ 103A 평면도 크게 보기">
+                <img src="img/plan_103A_top.jpg" alt="아파트 103A 평면도" loading="lazy" width="1000" height="538">
+                <span class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8.5v5M8.5 11h5"/></svg>평면도 확대</span>
+              </button>
+              <p class="plan-hint">대표 타입(103A) 기준 평면도 · 실제 시공과 다를 수 있습니다.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 105㎡ -->
+        <div class="panel" role="tabpanel" id="panel-105" aria-labelledby="tab-105" hidden>
+          <div class="panel-grid">
+            <div class="panel-copy">
+              <span class="chip chip--line kicker">주거형 오피스텔</span>
+              <h4>오피스텔 105㎡</h4>
+              <p class="desc">주거형 오피스텔의 실용적인 대표 타입입니다. 알차게 나눈 공간 구성과 수납 계획을 평면도에서 확인하실 수 있습니다.</p>
+              <ul class="panel-meta">
+                <li><span>전용면적</span><b>105㎡</b></li>
+                <li><span>층수</span><b>오피스텔 지상 49층</b></li>
+                <li><span>상품</span><b>주거형 오피스텔</b></li>
+              </ul>
+              <button type="button" class="plan-open" data-full="img/plan_105.jpg" data-title="오피스텔 105㎡ 평면도">평면도 전체 보기 →</button>
+            </div>
+            <div>
+              <button type="button" class="plan-thumb plan-open" data-full="img/plan_105.jpg" data-title="오피스텔 105㎡ 평면도" aria-label="오피스텔 105㎡ 평면도 크게 보기">
+                <img src="img/plan_105_top.jpg" alt="오피스텔 105㎡ 평면도" loading="lazy" width="1000" height="677">
+                <span class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8.5v5M8.5 11h5"/></svg>평면도 확대</span>
+              </button>
+              <p class="plan-hint">대표 타입 평면도 · 실제 시공과 다를 수 있습니다.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 121㎡ -->
+        <div class="panel" role="tabpanel" id="panel-121" aria-labelledby="tab-121" hidden>
+          <div class="panel-grid">
+            <div class="panel-copy">
+              <span class="chip chip--line kicker">주거형 오피스텔</span>
+              <h4>오피스텔 121㎡</h4>
+              <p class="desc">거실과 침실의 균형을 살린 주거형 오피스텔 타입입니다. 여유 있는 수납과 동선을 평면도에서 자세히 안내합니다.</p>
+              <ul class="panel-meta">
+                <li><span>전용면적</span><b>121㎡</b></li>
+                <li><span>층수</span><b>오피스텔 지상 49층</b></li>
+                <li><span>상품</span><b>주거형 오피스텔</b></li>
+              </ul>
+              <button type="button" class="plan-open" data-full="img/plan_121.jpg" data-title="오피스텔 121㎡ 평면도">평면도 전체 보기 →</button>
+            </div>
+            <div>
+              <button type="button" class="plan-thumb plan-open" data-full="img/plan_121.jpg" data-title="오피스텔 121㎡ 평면도" aria-label="오피스텔 121㎡ 평면도 크게 보기">
+                <img src="img/plan_121_top.jpg" alt="오피스텔 121㎡ 평면도" loading="lazy" width="1000" height="677">
+                <span class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8.5v5M8.5 11h5"/></svg>평면도 확대</span>
+              </button>
+              <p class="plan-hint">대표 타입 평면도 · 실제 시공과 다를 수 있습니다.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 136㎡ -->
+        <div class="panel" role="tabpanel" id="panel-136" aria-labelledby="tab-136" hidden>
+          <div class="panel-grid">
+            <div class="panel-copy">
+              <span class="chip chip--line kicker">주거형 오피스텔</span>
+              <h4>오피스텔 136㎡</h4>
+              <p class="desc">주거형 오피스텔 가운데 가장 넓은 타입입니다. 여유로운 거실과 가족 공간, 넉넉한 수납 계획을 평면도에서 확인하실 수 있습니다.</p>
+              <ul class="panel-meta">
+                <li><span>전용면적</span><b>136㎡</b></li>
+                <li><span>층수</span><b>오피스텔 지상 49층</b></li>
+                <li><span>상품</span><b>주거형 오피스텔</b></li>
+              </ul>
+              <button type="button" class="plan-open" data-full="img/plan_136.jpg" data-title="오피스텔 136㎡ 평면도">평면도 전체 보기 →</button>
+            </div>
+            <div>
+              <button type="button" class="plan-thumb plan-open" data-full="img/plan_136.jpg" data-title="오피스텔 136㎡ 평면도" aria-label="오피스텔 136㎡ 평면도 크게 보기">
+                <img src="img/plan_136_top.jpg" alt="오피스텔 136㎡ 평면도" loading="lazy" width="1000" height="538">
+                <span class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8.5v5M8.5 11h5"/></svg>평면도 확대</span>
+              </button>
+              <p class="plan-hint">대표 타입 평면도 · 실제 시공과 다를 수 있습니다.</p>
+            </div>
+          </div>
+        </div>
+
+        <p class="notice">※ 평면도와 이미지는 이해를 돕기 위한 자료로 실제 시공·마감과 다를 수 있습니다. 면적·옵션·동·호 배정 및 분양 조건은 입주자모집공고문을 기준으로 확인해 주세요.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 06. RESERVATION ══════════ -->
+  <section class="section section--deep section--reserve" id="reserve" aria-labelledby="reserveTitle">
+    <div class="container">
+      <div class="sec-head reveal">
+        <p class="eyebrow">05 — Reservation</p>
+        <h2 class="sec-title" id="reserveTitle">방문상담·관심고객 예약</h2>
+        <p class="sec-lead">성함과 연락처, 관심 상품을 남겨주시면 담당자가 순차적으로 연락드립니다. 견본주택 방문 일정도 함께 조율하실 수 있습니다.</p>
+      </div>
+
+      <div class="reserve-grid">
+        <div class="reserve-info reveal">
+          <div class="phones">
+            <a href="tel:032-320-2948"><em>대표 상담</em><b>032-320-2948</b></a>
+            <a href="tel:010-5390-9251"><em>직통 상담</em><b>010-5390-9251</b></a>
+          </div>
+          <ul class="facts">
+            <li><b>견본주택</b><span>인천광역시 서해구 청라동 87-1</span></li>
+            <li><b>사업지</b><span>인천광역시 서해구 청라동 86-1 (청라국제업무단지 M5블록)</span></li>
+            <li><b>규모</b><span>아파트 868세대 · 오피스텔 987실 · 총 1,855세대·실</span></li>
+            <li><b>입주 예정</b><span>2031년 8월 예정</span></li>
+          </ul>
+          <p class="proto-line">※ 접수하신 정보는 담당자 확인 후 빠르게 연락드리며, 방문상담 응대 목적으로만 사용됩니다.</p>
+        </div>
+
+        <div class="form-card reveal">
+          <h3>방문상담 예약하기</h3>
+          <p class="sub">아래 정보를 남겨주시면 담당자가 확인 후 연락드립니다.</p>
+
+          <form id="reserveForm" novalidate>
+            <div class="field" id="f-name">
+              <label for="name">성함 <span class="tag-req">필수</span></label>
+              <input class="input" type="text" id="name" name="name" placeholder="성함을 입력해 주세요" autocomplete="name" maxlength="20">
+              <p class="err" id="e-name">성함을 입력해 주세요.</p>
+            </div>
+
+            <div class="field" id="f-phone">
+              <label for="phone">연락처 <span class="tag-req">필수</span></label>
+              <input class="input" type="tel" id="phone" name="phone" placeholder="010-0000-0000" inputmode="numeric" autocomplete="tel" maxlength="13">
+              <p class="err" id="e-phone">연락처를 정확히 입력해 주세요. (예: 010-1234-5678)</p>
+            </div>
+
+            <div class="field" id="f-interest">
+              <div class="lbl" id="interestLabel">관심 상품 <span class="tag-req">필수</span></div>
+              <div class="picks" role="group" aria-labelledby="interestLabel">
+                <button type="button" class="pick" data-value="아파트 84·103㎡" aria-pressed="false"><b>아파트 84·103㎡</b><span>아파트 상담</span></button>
+                <button type="button" class="pick" data-value="오피스텔 105·121·136㎡" aria-pressed="false"><b>오피스텔 105·121·136㎡</b><span>오피스텔 상담</span></button>
+                <button type="button" class="pick" data-value="둘 다" aria-pressed="true"><b>둘 다</b><span>전체 상담</span></button>
+              </div>
+              <input type="hidden" id="interest" name="interest" value="둘 다">
+            </div>
+
+            <div class="field">
+              <label for="visitDate">방문 희망일 <span class="tag-opt">선택</span></label>
+              <input class="input" type="date" id="visitDate" name="visitDate">
+            </div>
+
+            <div class="field" id="f-consent">
+              <div class="consent" id="consentBox">
+                <input class="check" type="checkbox" id="agree" name="agree">
+                <div class="consent-txt">
+                  <label for="agree"><b>[필수]</b> 개인정보 수집·이용에 동의합니다. <span style="color:var(--muted);font-size:11.5px">(상담 및 방문예약 응대 목적)</span></label><br>
+                  <button type="button" class="link-btn" id="privacyBtn" aria-haspopup="dialog">전문 보기 →</button>
+                </div>
+              </div>
+              <p class="err" id="e-consent">개인정보 수집·이용에 동의해 주세요.</p>
+            </div>
+
+            <button type="submit" class="submit-btn" id="submitBtn">방문상담 예약하기 →</button>
+            <div class="form-error" id="submitError" role="alert">
+              <b>접수가 완료되지 않았습니다.</b>
+              네트워크 상태를 확인하신 뒤 다시 시도해 주시거나, 아래 번호로 전화 문의해 주세요.<br>
+              <a href="tel:032-320-2948">032-320-2948</a> / <a href="tel:010-5390-9251">010-5390-9251</a>
+            </div>
+            <p class="form-note">입력하신 정보는 분양 상담 목적으로만 사용되며, 동의 철회 시 지체 없이 파기됩니다.</p>
+            <p class="form-proto">※ ‘방문상담 예약하기’를 누르시면 입력하신 내용이 담당자 메일로 접수되며, 접수 후 담당자가 확인하여 연락드립니다.</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ══════════ 07. FOOTER ══════════ -->
+<footer class="footer">
+  <div class="container">
+    <p class="fbrand">ARK-ONE<small>청라 아크원 푸르지오 · CHEONGNA M5 BLOCK</small></p>
+    <div class="fmeta">
+      <div><b>사업지</b> 인천광역시 서해구 청라동 86-1 (청라국제업무단지 M5블록)</div>
+      <div><b>견본주택</b> 인천광역시 서해구 청라동 87-1</div>
+      <div><b>시행·시공</b> 시행 ㈜청라스마트시티 · 시공 ㈜대우건설</div>
+      <div><b>분양·방문상담</b> 032-320-2948 · 010-5390-9251</div>
+    </div>
+    <div class="flegal">
+      <p>본 페이지는 청라 아크원 푸르지오 분양 안내 및 방문상담·관심고객 접수를 위한 안내 페이지입니다.</p>
+      <p>※ 본 페이지의 이미지·CG는 소비자의 이해를 돕기 위한 것으로 실제와 다를 수 있습니다.</p>
+      <p>※ 교통·개발 계획 및 시설은 관계기관의 추진 상황에 따라 변경·취소되거나 지연될 수 있으며, 확정적 보장을 의미하지 않습니다.</p>
+      <p>※ 분양 조건·공급 세대·면적·일정 등 모든 사항은 입주자모집공고문 및 청약홈 공고가 우선합니다. 본 페이지는 청약 자격·당첨을 보장하지 않습니다.</p>
+      <p>개인정보 수집·이용에 동의하신 경우에 한해 상담을 위해 연락드리며, 동의 철회 시 지체 없이 파기합니다.</p>
+    </div>
+    <p class="fcopy">© 2026 청라 아크원 푸르지오 분양 상담. All rights reserved.</p>
+  </div>
+</footer>
+
+<!-- ══════════ 08. 하단 상시 고정 CTA 바 ══════════ -->
+<div class="ctabar" id="ctaBar">
+  <div class="ctabar__in">
+    <button type="button" class="cta-call" id="callBtn" aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></svg>
+      전화 상담
+    </button>
+    <a class="cta-reserve" href="#reserve" id="reserveBtn">
+      방문상담 예약
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+    </a>
+  </div>
+</div>
+
+<!-- ══════════ 모달: 전화 상담 ══════════ -->
+<div class="modal" id="callModal" role="dialog" aria-modal="true" aria-labelledby="callTitle" aria-hidden="true">
+  <div class="modal__sheet" role="document">
+    <div class="modal__head">
+      <h3 id="callTitle">전화 상담</h3>
+      <button type="button" class="modal__close" data-close aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+    </div>
+    <div class="modal__body">
+      <p class="call-intro">연결할 번호를 선택해 주세요.</p>
+      <div class="call-list">
+        <a href="tel:032-320-2948"><span>대표 상담</span><b>032-320-2948</b></a>
+        <a href="tel:010-5390-9251"><span>직통 상담</span><b>010-5390-9251</b></a>
+      </div>
+    </div>
+    <div class="modal__foot"><button type="button" class="btn btn--ghost" data-close>닫기</button></div>
+  </div>
+</div>
+
+<!-- ══════════ 모달: 개인정보 수집·이용 전문 ══════════ -->
+<div class="modal" id="privacyModal" role="dialog" aria-modal="true" aria-labelledby="privacyTitle" aria-hidden="true">
+  <div class="modal__sheet" role="document">
+    <div class="modal__head">
+      <h3 id="privacyTitle">개인정보 수집·이용 동의 (전문)</h3>
+      <button type="button" class="modal__close" data-close aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+    </div>
+    <div class="modal__body pmodal">
+      <div class="proto-box" style="margin:0 0 16px">
+        <b>※ 접수 정보 전달 안내</b>
+        ‘방문상담 예약하기’를 누르시면 입력하신 정보가 담당자 메일(choicetop@naver.com)로 전송되어 접수되며, 방문상담·관심고객 상담 응대 목적으로만 이용됩니다.
+      </div>
+      <h4>1. 수집·이용 목적</h4>
+      <p>청라 아크원 푸르지오 분양 안내, 방문상담·관심고객 접수 및 상담 응대(전화 연락 포함)</p>
+      <h4>2. 수집 항목</h4>
+      <dl>
+        <dt>필수 항목</dt><dd>성함, 연락처, 관심 상품</dd>
+        <dt>선택 항목</dt><dd>방문 희망일</dd>
+      </dl>
+      <h4>3. 보유 및 이용 기간</h4>
+      <p>수집일로부터 분양 종료 또는 동의 철회 시까지(최대 1년). 보유 기간이 경과하거나 목적을 달성한 경우 지체 없이 파기합니다.</p>
+      <h4>4. 동의 거부 권리 및 불이익</h4>
+      <p>동의를 거부하실 수 있으며, 거부 시 방문상담·관심고객 접수가 제한됩니다.</p>
+      <h4>5. 기타</h4>
+      <ul>
+        <li>수집한 정보는 위 목적 외로 사용하지 않으며, 접수 전달을 위한 메일 발송 서비스(FormSubmit)를 제외하고 제3자에게 제공하지 않습니다.</li>
+        <li>접수된 정보는 담당자 메일(choicetop@naver.com)로 전송되어 상담 목적으로만 확인됩니다.</li>
+        <li>동의는 언제든지 철회하실 수 있고, 철회 시 수집된 정보는 지체 없이 파기됩니다.</li>
+      </ul>
+      <h4>6. 문의처</h4>
+      <p>개인정보 수집·이용 및 동의 철회에 관한 문의는 분양·방문상담 번호(032-320-2948 · 010-5390-9251)로 연락해 주세요.</p>
+    </div>
+    <div class="modal__foot"><button type="button" class="btn" data-close>확인</button></div>
+  </div>
+</div>
+
+<!-- ══════════ 모달: 평면도 확대 ══════════ -->
+<div class="modal" id="planModal" role="dialog" aria-modal="true" aria-labelledby="planTitle" aria-hidden="true">
+  <div class="modal__sheet" role="document">
+    <div class="modal__head">
+      <h3 id="planTitle">평면도</h3>
+      <button type="button" class="modal__close" data-close aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+    </div>
+    <div class="modal__body">
+      <img id="planImg" src="" alt="타입별 평면도 원본">
+      <p class="plan-hint" style="margin-top:12px">※ 평면도는 이해를 돕기 위한 자료로 실제 시공과 다를 수 있으며, 세부 사항은 입주자모집공고문을 확인해 주세요.</p>
+    </div>
+    <div class="modal__foot"><button type="button" class="btn btn--ghost" data-close>닫기</button></div>
+  </div>
+</div>
+
+<!-- ══════════ 모달: 예약 완료 ══════════ -->
+<div class="modal" id="doneModal" role="dialog" aria-modal="true" aria-labelledby="doneTitle" aria-hidden="true">
+  <div class="modal__sheet" role="document">
+    <div class="modal__head">
+      <h3 id="doneTitle">방문상담 예약 접수</h3>
+      <button type="button" class="modal__close" data-close aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+    </div>
+    <div class="modal__body">
+      <div class="done-wrap">
+        <div class="done-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#FAF9F6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+        <h3>방문상담 예약이<br>접수되었습니다</h3>
+        <p>담당자가 확인 후 빠르게 연락드리겠습니다.</p>
+        <div class="summary">
+          <div><span>접수번호</span><b id="doneNo">—</b></div>
+          <div><span>성함</span><b id="doneName">—</b></div>
+          <div><span>연락처</span><b id="donePhone">—</b></div>
+          <div><span>관심 상품</span><b id="doneInterest">—</b></div>
+          <div><span>방문 희망일</span><b id="doneVisit">—</b></div>
+        </div>
+        <a class="done-phone" href="tel:032-320-2948">032-320-2948 전화 상담</a>
+      </div>
+    </div>
+    <div class="modal__foot"><button type="button" class="btn btn--ghost" data-close>확인</button></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ======================================================================
+     ▶ 접수 연동 설정 (FormSubmit AJAX → choicetop@naver.com)
+        예약 폼을 제출하면 아래 엔드포인트로 JSON POST 전송을 합니다.
+        첫 접수 시 FormSubmit 인증 메일의 버튼을 한 번 누르면 정상 수신됩니다.
+     ====================================================================== */
+  var ENDPOINT = 'https://formsubmit.co/ajax/choicetop@naver.com';
+
+  var $  = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  /* ── 헤더 스크롤 상태 ─────────────────────────────────────── */
+  var header = $('#siteHeader');
+  function onScroll() { header.classList.toggle('is-scrolled', window.scrollY > 8); }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* ── 모바일 드로어 ────────────────────────────────────────── */
+  var drawer = $('#drawer');
+  var menuBtn = $('#menuBtn');
+  var drawerClose = $('#drawerClose');
+  function openDrawer() {
+    drawer.classList.add('is-open');
+    menuBtn.setAttribute('aria-expanded', 'true');
+    document.body.classList.add('no-scroll');
+  }
+  function closeDrawer() {
+    drawer.classList.remove('is-open');
+    menuBtn.setAttribute('aria-expanded', 'false');
+    document.body.classList.remove('no-scroll');
+  }
+  menuBtn.addEventListener('click', openDrawer);
+  drawerClose.addEventListener('click', closeDrawer);
+  $$('#drawer a').forEach(function (a) { a.addEventListener('click', closeDrawer); });
+
+  /* ── 모달 공통 ────────────────────────────────────────────── */
+  var openModalEl = null;
+  function openModal(modal) {
+    if (openModalEl) closeModal(openModalEl);
+    modal.classList.add('is-open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('no-scroll');
+    openModalEl = modal;
+    var closer = $('[data-close]', modal);
+    if (closer) { try { closer.focus({ preventScroll: true }); } catch (e) {} }
+  }
+  function closeModal(modal) {
+    if (!modal) return;
+    modal.classList.remove('is-open');
+    modal.setAttribute('aria-hidden', 'true');
+    if (!openModalEl || openModalEl === modal) openModalEl = null;
+    if (!openModalEl && !drawer.classList.contains('is-open')) document.body.classList.remove('no-scroll');
+  }
+  $$('.modal').forEach(function (m) {
+    m.addEventListener('click', function (e) { if (e.target === m) closeModal(m); });
+    $$('[data-close]', m).forEach(function (b) { b.addEventListener('click', function () { closeModal(m); }); });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      if (openModalEl) closeModal(openModalEl);
+      if (drawer.classList.contains('is-open')) closeDrawer();
+    }
+  });
+
+  /* ── 예약 버튼: 스크롤 후 성함 입력란 포커스 ──────────────── */
+  $('#reserveBtn').addEventListener('click', function (e) {
+    e.preventDefault();
+    var target = $('#reserve');
+    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    setTimeout(function () { var el = $('#name'); if (el) el.focus({ preventScroll: true }); }, 620);
+  });
+
+  /* ── 전화 상담 모달 ──────────────────────────────────────── */
+  $('#callBtn').addEventListener('click', function () { openModal($('#callModal')); });
+
+  /* ── 홍보영상 플레이어 ───────────────────────────────────── */
+  var video = $('#promoVideo');
+  var playBtn = $('#playBtn');
+  if (video && playBtn) {
+    playBtn.addEventListener('click', function () {
+      var p = video.play();
+      if (p && p.catch) p.catch(function () {});
+    });
+    video.addEventListener('play', function () { playBtn.classList.add('is-hidden'); });
+    video.addEventListener('pause', function () { playBtn.classList.remove('is-hidden'); });
+    video.addEventListener('ended', function () { playBtn.classList.remove('is-hidden'); });
+  }
+
+  /* ── 타입별 평면 탭 ──────────────────────────────────────── */
+  var tabs = $$('.tab');
+  function selectTab(tab) {
+    tabs.forEach(function (t) {
+      var on = (t === tab);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.setAttribute('tabindex', on ? '0' : '-1');
+      var panel = document.getElementById(t.getAttribute('aria-controls'));
+      if (panel) {
+        panel.classList.toggle('is-active', on);
+        if (on) panel.removeAttribute('hidden'); else panel.setAttribute('hidden', '');
+      }
+    });
+  }
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () { selectTab(t); });
+    t.addEventListener('keydown', function (e) {
+      var i = tabs.indexOf(t);
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        e.preventDefault();
+        var n = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+        n.focus(); selectTab(n);
+      }
+    });
+  });
+
+  /* ── 평면도 확대 모달 ────────────────────────────────────── */
+  $$('.plan-open').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var full = btn.getAttribute('data-full');
+      var title = btn.getAttribute('data-title') || '평면도';
+      $('#planImg').src = full;
+      $('#planTitle').textContent = title;
+      $('#planImg').alt = title;
+      openModal($('#planModal'));
+    });
+  });
+
+  /* ── 개인정보 전문 모달 ──────────────────────────────────── */
+  $('#privacyBtn').addEventListener('click', function () { openModal($('#privacyModal')); });
+
+  /* ── 관심 상품 선택 ──────────────────────────────────────── */
+  var picks = $$('.pick');
+  var interestInput = $('#interest');
+  picks.forEach(function (p) {
+    p.addEventListener('click', function () {
+      picks.forEach(function (x) { x.setAttribute('aria-pressed', x === p ? 'true' : 'false'); });
+      interestInput.value = p.getAttribute('data-value');
+      $('#f-interest').classList.remove('is-invalid');
+    });
+  });
+
+  /* ── 연락처 자동 하이픈 ──────────────────────────────────── */
+  var phone = $('#phone');
+  phone.addEventListener('input', function () {
+    var d = phone.value.replace(/[^0-9]/g, '').slice(0, 11);
+    var out = d;
+    if (d.length > 3 && d.length <= 7) out = d.slice(0, 3) + '-' + d.slice(3);
+    else if (d.length > 7) out = d.slice(0, 3) + '-' + d.slice(3, d.length > 10 ? 7 : 6) + '-' + d.slice(d.length > 10 ? 7 : 6);
+    phone.value = out;
+  });
+
+  /* ── 방문 희망일 최소값: 오늘 ────────────────────────────── */
+  var visitDate = $('#visitDate');
+  try {
+    var now = new Date();
+    var iso = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
+    visitDate.min = iso;
+  } catch (e) {}
+
+  /* ── 폼 검증·제출 ────────────────────────────────────────── */
+  var form = $('#reserveForm');
+  var nameEl = $('#name');
+  var agreeEl = $('#agree');
+
+  function fail(fieldId, on) {
+    var el = document.getElementById(fieldId);
+    if (el) el.classList.toggle('is-invalid', !!on);
+  }
+  function validate() {
+    var ok = true;
+    var nm = nameEl.value.trim();
+    if (!nm) { fail('f-name', true); ok = false; } else fail('f-name', false);
+    var digits = phone.value.replace(/[^0-9]/g, '');
+    if (!/^01[016789][0-9]{7,8}$/.test(digits) && !/^0[2-9][0-9]{7,8}$/.test(digits)) { fail('f-phone', true); ok = false; } else fail('f-phone', false);
+    if (!interestInput.value) { fail('f-interest', true); ok = false; } else fail('f-interest', false);
+    if (!agreeEl.checked) { fail('f-consent', true); ok = false; } else fail('f-consent', false);
+    return ok;
+  }
+  nameEl.addEventListener('input', function () { fail('f-name', false); });
+  phone.addEventListener('input', function () { fail('f-phone', false); });
+  agreeEl.addEventListener('change', function () { fail('f-consent', false); });
+
+  function makeNo() {
+    var d = new Date();
+    var pad = function (n) { return String(n).padStart(2, '0'); };
+    return 'AW' + d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + '-' + String(Math.floor(1000 + Math.random() * 9000));
+  }
+  function showDone(receiptNo) {
+    $('#doneNo').textContent = receiptNo || makeNo();
+    $('#doneName').textContent = nameEl.value.trim();
+    $('#donePhone').textContent = phone.value.trim();
+    $('#doneInterest').textContent = interestInput.value;
+    $('#doneVisit').textContent = visitDate.value ? visitDate.value.replace(/-/g, '.') : '상담 후 조율';
+    openModal($('#doneModal'));
+  }
+
+  var submitBtn = $('#submitBtn');
+  var submitError = $('#submitError');
+  var SUBMIT_LABEL = '방문상담 예약하기 →';
+  var submitting = false;
+
+  function setSubmitting(on) {
+    submitting = on;
+    if (!submitBtn) return;
+    submitBtn.disabled = on;
+    submitBtn.textContent = on ? '접수 중...' : SUBMIT_LABEL;
+  }
+  function hideSubmitError() { if (submitError) submitError.classList.remove('is-show'); }
+  function showSubmitError() {
+    if (!submitError) return;
+    submitError.classList.add('is-show');
+    try { submitError.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (submitting) return;
+    hideSubmitError();
+    if (!validate()) {
+      var bad = $('.field.is-invalid');
+      if (bad) bad.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+    var receiptNo = makeNo();
+    var visitText = visitDate.value ? visitDate.value.replace(/-/g, '.') : '미정(상담 후 조율)';
+    var payload = {
+      _subject: '[청라 아크원 푸르지오] 새 관심고객 방문상담 신청',
+      _template: 'table',
+      _captcha: 'false',
+      '성함': nameEl.value.trim(),
+      '연락처': phone.value.trim(),
+      '관심상품': interestInput.value,
+      '방문희망일': visitText,
+      '접수번호': receiptNo
+    };
+    var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 25000) : null;
+    setSubmitting(true);
+    fetch(ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(payload),
+      signal: ctrl ? ctrl.signal : undefined
+    }).then(function (r) {
+      return r.json().catch(function () { return null; }).then(function (data) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        if (data && String(data.success) === 'false') throw new Error(data.message || 'rejected');
+        return data;
+      });
+    }).then(function () {
+      showDone(receiptNo);
+    }).catch(function () {
+      showSubmitError();
+    }).finally(function () {
+      if (timer) clearTimeout(timer);
+      setSubmitting(false);
+    });
+  });
+
+  /* ── 스크롤 등장 효과 ────────────────────────────────────── */
+  var revealEls = $$('.reveal');
+  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.04 });
+    revealEls.forEach(function (el) { io.observe(el); });
+  } else {
+    revealEls.forEach(function (el) { el.classList.add('in'); });
+  }
+})();
+</script>
+</body>
+</html>
