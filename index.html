@@ -25,6 +25,7 @@
     03. FILM — 홍보영상 플레이어 (9:16)
     04. LIFE & LOCATION — 6대 개발 호재 카드 + 입지 안내도
     05. COMPLEX & PLAN — 단지·조경 갤러리 + 타입별 평면(탭 · 확대 모달)
+    05-1. WINTER FESTA — 12월 27일(일) 단 하루 아크원 페스타 경품 대축제 (히어로 하단 배너 + 포스터·회차별 경품 안내)
     06. RESERVATION — 초간단 상담신청·방문예약 폼 (성함·연락처·동의 / 개인정보 전문 모달)
     07. FOOTER · 유의사항
     08. 하단 상시 고정 CTA 바 (전화 상담 / 상담신청 하기)
@@ -91,9 +92,10 @@
     .header-in{padding:0 24px}
     .brand b{font-size:29px}
     .brand span{font-size:11px}
-    .nav{display:flex;align-items:center;gap:30px}
+    .nav{display:flex;align-items:center;gap:22px}
     .menu-btn{display:none}
   }
+  @media (min-width:1080px){ .nav{gap:30px} }
 
   /* 모바일 드로어 */
   .drawer{position:fixed;inset:0;z-index:80;background:var(--ivory);display:flex;flex-direction:column;
@@ -295,6 +297,52 @@
     .planbox__head h3{font-size:23px}
   }
 
+  /* ───────────── 05-1. WINTER FESTA (12/27 경품 대축제) ───────────── */
+  .festa-strip{display:block;background:linear-gradient(120deg,#0B2A21 0%,#144234 58%,#1C5A46 100%);color:#EAF3EE;border-top:1px solid rgba(246,211,74,.4);border-bottom:1px solid rgba(246,211,74,.4);position:relative;overflow:hidden}
+  .festa-strip__in{display:grid;grid-template-columns:1fr auto;align-items:center;gap:3px 12px;padding:14px 20px}
+  .festa-strip__badge{grid-column:1;justify-self:start;display:inline-flex;align-items:center;gap:6px;height:23px;padding:0 10px;border-radius:999px;background:#F6D34A;color:#123126;font-size:11px;font-weight:800;letter-spacing:.02em;white-space:nowrap}
+  .festa-strip__title{grid-column:1;font-size:14.5px;font-weight:800;letter-spacing:-.015em;color:#F6F8F5;line-height:1.45}
+  .festa-strip__title small{display:block;margin-top:1px;font-weight:500;color:#C6DCD1;font-size:11.5px;letter-spacing:0}
+  .festa-strip__go{grid-column:2;grid-row:1/span 2;display:inline-flex;align-items:center;gap:3px;height:36px;padding:0 13px;border-radius:999px;border:1px solid rgba(246,211,74,.6);color:#F6D34A;font-size:12px;font-weight:800;white-space:nowrap}
+  @media (min-width:760px){
+    .festa-strip__in{grid-template-columns:auto 1fr auto;gap:16px;padding:16px 24px}
+    .festa-strip__badge{grid-column:1;grid-row:1}
+    .festa-strip__title{grid-column:2;grid-row:1}
+    .festa-strip__title small{display:inline;margin:0 0 0 8px}
+    .festa-strip__go{grid-column:3;grid-row:1}
+  }
+
+  .section--festival{background:var(--ivory);overflow:hidden}
+  .section--festival::before{content:"";position:absolute;left:50%;top:-160px;width:540px;height:540px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,rgba(246,211,74,.18) 0%,rgba(246,211,74,0) 68%);pointer-events:none}
+  .section--festival .container{position:relative}
+  .festa-grid{display:grid;gap:22px;align-items:start}
+  .festa-poster{max-width:360px;width:100%;margin:0 auto;border-radius:8px;overflow:hidden;border:1px solid rgba(20,66,52,.15);background:#0E3227;box-shadow:0 30px 60px -34px rgba(13,48,37,.55)}
+  .festa-poster img{width:100%;height:auto}
+  .festa-poster figcaption{margin-top:9px;text-align:center;font-size:11.5px;color:var(--muted);line-height:1.55}
+  .festa-side{display:grid;gap:14px;min-width:0}
+  .rnd{border-radius:8px;overflow:hidden;background:var(--white);border:1px solid var(--line);box-shadow:0 24px 50px -38px rgba(13,48,37,.45)}
+  .rnd__head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:13px 16px;color:#F6F8F5}
+  .rnd--1 .rnd__head{background:linear-gradient(100deg,#123C2F,#1E5E49)}
+  .rnd--2 .rnd__head{background:linear-gradient(100deg,#8E2019,#B22D22)}
+  .rnd__time{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;background:#F6D34A;color:#1B2214;font-size:11.5px;font-weight:800;white-space:nowrap}
+  .rnd__title{font-size:16px;font-weight:800;letter-spacing:-.02em;color:#F6F8F5;line-height:1.35}
+  .rnd__list{list-style:none;margin:0;padding:4px 16px 8px}
+  .rnd__list li{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+  .rnd__list li:last-child{border-bottom:0}
+  .rnd__list b{font-weight:700;color:var(--ink);letter-spacing:-.01em;line-height:1.45}
+  .rank{flex:none;display:inline-flex;align-items:center;justify-content:center;width:38px;height:24px;border-radius:999px;font-size:11px;font-weight:800}
+  .rnd--1 .rank{background:#DFF0E6;color:#14503C}
+  .rnd--1 .rank--1{background:#144234;color:#F6D34A}
+  .rnd--2 .rank{background:#F9E0DC;color:#8E2019}
+  .rnd--2 .rank--1{background:#A3241B;color:#F6D34A}
+  .festa-cta{width:100%;margin-top:2px}
+  .festa-cta-note{margin:6px 2px 0;text-align:center;font-size:11.5px;line-height:1.6;color:var(--muted)}
+  .festa-note{margin-top:20px;font-size:11.5px;line-height:1.72;color:var(--muted)}
+  @media (min-width:820px){
+    .festa-grid{grid-template-columns:minmax(300px,360px) 1fr;gap:44px}
+    .festa-note{margin-top:26px}
+  }
+
   /* ───────────── 06. RESERVATION ───────────── */
   .section--reserve{background:var(--deep);color:#EAF3EE;padding-bottom:74px}
   .section--reserve .eyebrow{color:var(--mint-2)}
@@ -443,6 +491,7 @@
       <a href="#film">홍보영상</a>
       <a href="#life">입지·호재</a>
       <a href="#complex">단지·평면</a>
+      <a href="#festival">경품 대축제</a>
       <a href="#reserveFormCard">상담신청</a>
     </nav>
     <div class="header-actions">
@@ -467,7 +516,8 @@
     <a href="#film"><small>02</small>홍보영상</a>
     <a href="#life"><small>03</small>입지·6대 호재</a>
     <a href="#complex"><small>04</small>단지·평면 안내</a>
-    <a href="#reserveFormCard"><small>05</small>상담신청 · 방문예약</a>
+    <a href="#festival"><small>05</small>12/27 경품 대축제</a>
+    <a href="#reserveFormCard"><small>06</small>상담신청 · 방문예약</a>
   </nav>
   <div class="drawer-foot">
     <p>분양·방문상담</p>
@@ -505,6 +555,15 @@
       </div>
     </div>
   </section>
+
+  <!-- ══════════ 01-1. 경품 대축제 배너 (히어로 바로 아래) ══════════ -->
+  <a class="festa-strip" href="#festival" aria-label="12월 27일(일) 단 하루 아크원 페스타 경품 대축제 안내 보기">
+    <div class="container festa-strip__in">
+      <span class="festa-strip__badge">✦ 12.27(일) 단 하루</span>
+      <span class="festa-strip__title">아크원 ONE더풀 윈터 페스타 — 경품 대축제<small>1회차 14:00 · 2회차 16:00 · 아듀 2026 봉주르 2027</small></span>
+      <span class="festa-strip__go">경품 보기 →</span>
+    </div>
+  </a>
 
   <!-- ══════════ 02. ABOUT ══════════ -->
   <section class="section" id="about" aria-labelledby="aboutTitle">
@@ -807,11 +866,60 @@
     </div>
   </section>
 
+  <!-- ══════════ 05-1. WINTER FESTA (12/27 경품 대축제) ══════════ -->
+  <section class="section section--festival" id="festival" aria-labelledby="festaTitle">
+    <div class="container">
+      <div class="sec-head reveal">
+        <p class="eyebrow">05 — Winter Festa</p>
+        <h2 class="sec-title" id="festaTitle">12월 27일(일) 단 하루,<br>아크원 페스타 경품 대축제</h2>
+        <p class="sec-lead">아크원 ONE더풀 윈터 페스타 — 아듀 2026 봉주르 2027. 1회차 14:00·2회차 16:00, 회차마다 다른 경품이 준비되어 있습니다. 아래에서 경품을 확인하고 상담신청으로 이어가세요.</p>
+      </div>
+
+      <div class="festa-grid">
+        <figure class="festa-poster reveal">
+          <img src="assets/event-winter-festa-1227.jpg" alt="아크원 ONE더풀 윈터 페스타 아듀 2026 봉주르 2027 경품 대축제 포스터 — 12월 27일(일) 단 하루, 1회차 14:00 고생한 당신 떠나라(1등 코치 캠퍼스 백 시그니처, 2등 럭키플래닛 캐리어 풀세트, 3등 만다리나덕 슬링백 REVIVAL), 2회차 16:00 앞날을 밝혀도(1등 레이밴 메타 웨이페어러 AI 안경, 2등 갤럭시 워치 9, 3등 살로몬 트레일 블레이저)" width="360" height="520" loading="lazy">
+          <figcaption>아크원 ONE더풀 윈터 페스타 경품 대축제 포스터</figcaption>
+        </figure>
+
+        <div class="festa-side reveal">
+          <article class="rnd rnd--1">
+            <div class="rnd__head">
+              <span class="rnd__time">1회차 14:00</span>
+              <h3 class="rnd__title">고생한 당신, 떠나라!</h3>
+            </div>
+            <ul class="rnd__list">
+              <li><span class="rank rank--1">1등</span><b>코치 캠퍼스 백 시그니처</b></li>
+              <li><span class="rank rank--2">2등</span><b>럭키플래닛 캐리어 풀세트</b></li>
+              <li><span class="rank rank--3">3등</span><b>만다리나덕 슬링백 REVIVAL</b></li>
+            </ul>
+          </article>
+
+          <article class="rnd rnd--2">
+            <div class="rnd__head">
+              <span class="rnd__time">2회차 16:00</span>
+              <h3 class="rnd__title">앞날을 밝혀도!!!</h3>
+            </div>
+            <ul class="rnd__list">
+              <li><span class="rank rank--1">1등</span><b>레이밴 메타 웨이페어러 AI 안경</b></li>
+              <li><span class="rank rank--2">2등</span><b>갤럭시 워치 9</b></li>
+              <li><span class="rank rank--3">3등</span><b>살로몬 트레일 블레이저</b></li>
+            </ul>
+          </article>
+
+          <a class="btn festa-cta" href="#reserveFormCard">경품 대축제 상담신청 →</a>
+          <p class="festa-cta-note">성함과 연락처만 남겨주시면 담당자가 확인 후 연락드립니다.</p>
+        </div>
+      </div>
+
+      <p class="festa-note">※ 이벤트 일정 및 경품은 운영사정에 따라 변동될 수 있습니다. 상기 이미지는 이해를 돕기 위한 것으로 실제와 차이가 있을 수 있습니다. 제세공과금은 경품수령자 부담입니다.</p>
+    </div>
+  </section>
+
   <!-- ══════════ 06. RESERVATION (초간단 상담신청) ══════════ -->
   <section class="section section--deep section--reserve" id="reserve" aria-labelledby="reserveTitle">
     <div class="container">
       <div class="sec-head reveal">
-        <p class="eyebrow">05 — 상담신청</p>
+        <p class="eyebrow">06 — 상담신청</p>
         <h2 class="sec-title" id="reserveTitle">상담신청 · 방문예약</h2>
         <p class="sec-lead">성함과 연락처만 남겨주시면 담당자가 확인 후 연락드립니다. 방문 날짜가 아직 정해지지 않았어도 부담 없이 남겨주세요. 통화하면서 편하게 일정을 맞춰 드립니다.</p>
       </div>
