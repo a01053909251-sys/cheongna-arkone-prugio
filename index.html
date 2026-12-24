@@ -20,12 +20,13 @@
   ----------------------------------------------------------------------------
   구성
     00. 상단 고정 헤더 (워드마크 · 상담신청 · 방문예약 · 섹션 메뉴 / 모바일 드로어)
+    00-1. 대문 상단 — 12/27 경품 대축제 강조 게이트 (포스터 · 핵심 경품 · 상담신청/경품 보기)
     01. 히어로 — 낮 조감도 + ARK·ONE + 규모·연락처
     02. ABOUT — 단지 개요 · 핵심 지표 · 상세 표
     03. FILM — 홍보영상 플레이어 (9:16)
     04. LIFE & LOCATION — 6대 개발 호재 카드 + 입지 안내도
     05. COMPLEX & PLAN — 단지·조경 갤러리 + 타입별 평면(탭 · 확대 모달)
-    05-1. WINTER FESTA — 12월 27일(일) 단 하루 아크원 페스타 경품 대축제 (히어로 하단 배너 + 포스터·회차별 경품 안내)
+    05-1. WINTER FESTA — 12월 27일(일) 단 하루 아크원 페스타 경품 대축제 (포스터·회차별 경품 안내)
     06. RESERVATION — 초간단 상담신청·방문예약 폼 (성함·연락처·동의 / 개인정보 전문 모달)
     07. FOOTER · 유의사항
     08. 하단 상시 고정 CTA 바 (전화 상담 / 상담신청 하기)
@@ -149,9 +150,70 @@
     .sec-lead{font-size:16px}
   }
 
+  /* ───────────── 00-1. 대문: 12/27 경품 대축제 강조 게이트 ───────────── */
+  .festa-gate{position:relative;overflow:hidden;color:#F6F8F5;
+    padding:calc(var(--header-h) + 10px) 0 16px;border-bottom:3px solid #F6D34A;
+    background:
+      radial-gradient(120% 95% at 92% -10%,rgba(246,211,74,.30) 0%,rgba(246,211,74,0) 48%),
+      radial-gradient(90% 85% at -5% 108%,rgba(240,101,47,.28) 0%,rgba(240,101,47,0) 56%),
+      linear-gradient(155deg,#04160F 0%,#0B2A21 46%,#144234 100%)}
+  .festa-gate::before{content:"";position:absolute;inset:0;pointer-events:none;
+    background:repeating-linear-gradient(118deg,rgba(246,211,74,.05) 0 2px,rgba(246,211,74,0) 2px 26px)}
+  .festa-gate__in{position:relative;z-index:1}
+  .festa-gate__head{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px}
+  .festa-gate__badge{display:inline-flex;align-items:center;gap:6px;height:31px;padding:0 14px;border-radius:999px;
+    background:linear-gradient(100deg,#FFE872 0%,#F6D34A 48%,#F2A62D 100%);color:#1B1A08;
+    font-size:14px;font-weight:900;letter-spacing:.005em;white-space:nowrap;
+    box-shadow:0 8px 22px -8px rgba(246,211,74,.8);animation:gatePulse 2.1s ease-in-out infinite}
+  .festa-gate__badge i{font-style:normal;font-size:13px;line-height:1}
+  @keyframes gatePulse{0%,100%{box-shadow:0 8px 22px -8px rgba(246,211,74,.8),0 0 0 0 rgba(246,211,74,.42)}50%{box-shadow:0 8px 22px -8px rgba(246,211,74,.9),0 0 0 7px rgba(246,211,74,0)}}
+  .festa-gate__brand{font-size:11.5px;font-weight:700;letter-spacing:.03em;color:#CBDDD5;white-space:nowrap}
+  .festa-gate__grid{display:grid;grid-template-columns:124px minmax(0,1fr);gap:10px 14px;align-items:start;margin-top:11px}
+  .festa-gate__poster{grid-column:1;grid-row:1;width:100%;margin:0;border-radius:9px;overflow:hidden;
+    border:2px solid #F6D34A;background:#0B2A21;box-shadow:0 18px 36px -14px rgba(0,0,0,.72)}
+  .festa-gate__poster img{width:100%;height:auto;aspect-ratio:360/520;object-fit:cover}
+  .festa-gate__copy{grid-column:2;grid-row:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start}
+  .festa-gate__title{margin:0;font-weight:900;letter-spacing:-.045em;line-height:.98;
+    font-size:clamp(36px,10.6vw,68px);color:#F6D34A;
+    text-shadow:0 3px 0 rgba(0,0,0,.3),0 12px 36px rgba(246,211,74,.3)}
+  .festa-gate__title span{display:block;color:#F8FAF7}
+  .festa-gate__rounds{display:flex;flex-direction:column;gap:5px;margin-top:8px;width:100%}
+  .festa-gate__round{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:0;
+    padding:1px 0 1px 9px;border-left:3px solid #F6D34A}
+  .festa-gate__round--2{border-left-color:#FF6A3D}
+  .festa-gate__time{display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:999px;
+    background:#F6D34A;color:#1B1A08;font-size:11px;font-weight:900;letter-spacing:.01em;white-space:nowrap}
+  .festa-gate__round--2 .festa-gate__time{background:#FF6A3D;color:#FFF8F4}
+  .festa-gate__prize{font-size:12.6px;font-weight:800;line-height:1.38;letter-spacing:-.012em;color:#F6F8F5}
+  .festa-gate__prize em{font-style:normal;color:#F6D34A}
+  .festa-gate__cta{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:1.3fr 1fr;gap:8px;margin-top:2px}
+  .festa-gate__btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;height:48px;padding:0 10px;border-radius:6px;
+    font-size:14.5px;font-weight:900;letter-spacing:-.01em;white-space:nowrap;transition:transform .12s,background .18s,box-shadow .18s}
+  .festa-gate__btn:active{transform:scale(.985)}
+  .festa-gate__btn--primary{background:linear-gradient(100deg,#FFE872 0%,#F6D34A 46%,#F3A92E 100%);color:#1B1A08;
+    box-shadow:0 12px 26px -12px rgba(246,211,74,.75)}
+  .festa-gate__btn--primary:hover{box-shadow:0 14px 30px -10px rgba(246,211,74,.9)}
+  .festa-gate__btn--ghost{border:1.5px solid rgba(246,211,74,.78);color:#F6D34A;background:rgba(246,211,74,.06)}
+  .festa-gate__btn--ghost:hover{background:rgba(246,211,74,.14)}
+  @media (prefers-reduced-motion:reduce){.festa-gate__badge{animation:none}}
+  @media (min-width:900px){
+    .festa-gate{padding:calc(var(--header-h) + 18px) 0 24px}
+    .festa-gate__badge{height:36px;padding:0 18px;font-size:16px}
+    .festa-gate__brand{font-size:13px}
+    .festa-gate__grid{grid-template-columns:200px minmax(0,1fr);grid-template-rows:auto auto;gap:16px 34px;align-items:center;margin-top:16px}
+    .festa-gate__poster{grid-column:1;grid-row:1/span 2;align-self:center}
+    .festa-gate__copy{grid-column:2;grid-row:1;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:14px 40px}
+    .festa-gate__title span{display:inline}
+    .festa-gate__rounds{margin-top:0;display:grid;grid-template-columns:1fr 1fr;gap:8px 22px}
+    .festa-gate__time{height:24px;padding:0 10px;font-size:12px}
+    .festa-gate__prize{font-size:15px}
+    .festa-gate__cta{grid-column:2;grid-row:2;justify-self:start;grid-template-columns:auto auto;min-width:min(100%,430px);gap:10px;margin-top:0}
+    .festa-gate__btn{height:52px;padding:0 26px;font-size:15px}
+  }
+
   /* ───────────── 01. 히어로 ───────────── */
-  .hero{padding-top:var(--header-h);background:var(--ivory)}
-  .hero__media{position:relative;width:100%;height:clamp(240px,38vh,560px);overflow:hidden;background:#dfe7ea}
+  .hero{padding-top:0;background:var(--ivory)}
+  .hero__media{position:relative;width:100%;height:clamp(150px,21vh,560px);overflow:hidden;background:#dfe7ea}
   .hero__media img{width:100%;height:100%;object-fit:cover;object-position:50% 62%}
   .hero__media::after{content:"";position:absolute;inset:0;pointer-events:none;
     background:linear-gradient(180deg,rgba(250,249,246,.12) 0%,rgba(250,249,246,0) 42%,rgba(250,249,246,.72) 84%,var(--ivory) 100%)}
@@ -298,20 +360,6 @@
   }
 
   /* ───────────── 05-1. WINTER FESTA (12/27 경품 대축제) ───────────── */
-  .festa-strip{display:block;background:linear-gradient(120deg,#0B2A21 0%,#144234 58%,#1C5A46 100%);color:#EAF3EE;border-top:1px solid rgba(246,211,74,.4);border-bottom:1px solid rgba(246,211,74,.4);position:relative;overflow:hidden}
-  .festa-strip__in{display:grid;grid-template-columns:1fr auto;align-items:center;gap:3px 12px;padding:14px 20px}
-  .festa-strip__badge{grid-column:1;justify-self:start;display:inline-flex;align-items:center;gap:6px;height:23px;padding:0 10px;border-radius:999px;background:#F6D34A;color:#123126;font-size:11px;font-weight:800;letter-spacing:.02em;white-space:nowrap}
-  .festa-strip__title{grid-column:1;font-size:14.5px;font-weight:800;letter-spacing:-.015em;color:#F6F8F5;line-height:1.45}
-  .festa-strip__title small{display:block;margin-top:1px;font-weight:500;color:#C6DCD1;font-size:11.5px;letter-spacing:0}
-  .festa-strip__go{grid-column:2;grid-row:1/span 2;display:inline-flex;align-items:center;gap:3px;height:36px;padding:0 13px;border-radius:999px;border:1px solid rgba(246,211,74,.6);color:#F6D34A;font-size:12px;font-weight:800;white-space:nowrap}
-  @media (min-width:760px){
-    .festa-strip__in{grid-template-columns:auto 1fr auto;gap:16px;padding:16px 24px}
-    .festa-strip__badge{grid-column:1;grid-row:1}
-    .festa-strip__title{grid-column:2;grid-row:1}
-    .festa-strip__title small{display:inline;margin:0 0 0 8px}
-    .festa-strip__go{grid-column:3;grid-row:1}
-  }
-
   .section--festival{background:var(--ivory);overflow:hidden}
   .section--festival::before{content:"";position:absolute;left:50%;top:-160px;width:540px;height:540px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,rgba(246,211,74,.18) 0%,rgba(246,211,74,0) 68%);pointer-events:none}
   .section--festival .container{position:relative}
@@ -529,6 +577,39 @@
 
 <main id="top">
 
+  <!-- ══════════ 00-1. 대문: 12/27 경품 대축제 강조 게이트 ══════════ -->
+  <section class="festa-gate" id="festaGate" aria-labelledby="gateTitle">
+    <div class="container festa-gate__in">
+      <div class="festa-gate__head">
+        <span class="festa-gate__badge"><i aria-hidden="true">✦</i> 12월 27일(일) 단 하루!</span>
+        <span class="festa-gate__brand">아크원 ONE더풀 윈터 페스타 · 아듀 2026 봉주르 2027</span>
+      </div>
+      <div class="festa-gate__grid">
+        <figure class="festa-gate__poster">
+          <img src="assets/event-winter-festa-1227.jpg" alt="아크원 ONE더풀 윈터 페스타 아듀 2026 봉주르 2027 경품 대축제 포스터 — 12월 27일(일) 단 하루, 1회차 14:00 고생한 당신 떠나라(1등 코치 캠퍼스 백 시그니처, 2등 럭키플래닛 캐리어 풀세트, 3등 만다리나덕 슬링백 REVIVAL), 2회차 16:00 앞날을 밝혀도(1등 레이밴 메타 웨이페어러 AI 안경, 2등 갤럭시 워치 9, 3등 살로몬 트레일 블레이저)" width="360" height="520" fetchpriority="high">
+        </figure>
+        <div class="festa-gate__copy">
+          <h2 class="festa-gate__title" id="gateTitle"><span>경품</span> 대축제</h2>
+          <div class="festa-gate__rounds">
+            <div class="festa-gate__round festa-gate__round--1">
+              <span class="festa-gate__time">1회차 14:00</span>
+              <b class="festa-gate__prize">코치 백 · 럭키플래닛 캐리어 <em>등</em></b>
+            </div>
+            <div class="festa-gate__round festa-gate__round--2">
+              <span class="festa-gate__time">2회차 16:00</span>
+              <b class="festa-gate__prize">레이밴 메타 AI 안경</b>
+              <b class="festa-gate__prize">갤럭시 워치 9 <em>등</em></b>
+            </div>
+          </div>
+        </div>
+        <div class="festa-gate__cta">
+          <a class="festa-gate__btn festa-gate__btn--primary" href="#reserveFormCard">초간단 상담신청 →</a>
+          <a class="festa-gate__btn festa-gate__btn--ghost" href="#festival">경품 전체 보기</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ══════════ 01. 히어로 ══════════ -->
   <section class="hero" aria-labelledby="heroTitle">
     <div class="hero__media">
@@ -555,15 +636,6 @@
       </div>
     </div>
   </section>
-
-  <!-- ══════════ 01-1. 경품 대축제 배너 (히어로 바로 아래) ══════════ -->
-  <a class="festa-strip" href="#festival" aria-label="12월 27일(일) 단 하루 아크원 페스타 경품 대축제 안내 보기">
-    <div class="container festa-strip__in">
-      <span class="festa-strip__badge">✦ 12.27(일) 단 하루</span>
-      <span class="festa-strip__title">아크원 ONE더풀 윈터 페스타 — 경품&nbsp;대축제<small>1회차 14:00 · 2회차 16:00</small></span>
-      <span class="festa-strip__go">경품 보기 →</span>
-    </div>
-  </a>
 
   <!-- ══════════ 02. ABOUT ══════════ -->
   <section class="section" id="about" aria-labelledby="aboutTitle">
